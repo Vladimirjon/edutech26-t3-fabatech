@@ -929,7 +929,8 @@
     "availableInMCP": true,
     "saveDataErrorExecution": "all",
     "saveDataSuccessExecution": "none",
-    "callerPolicy": "workflowsFromSameOwner"
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "l5Tr4ieUUnAhHUa2"
   },
   "versionId": "e935c607-9a41-4719-9d36-79926ae90d67",
   "meta": {

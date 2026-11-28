@@ -1,0 +1,90 @@
+{
+  "name": "WF0 · Errores",
+  "description": "Workflow de errores (C8). Recibe fallos de WF1–WF4 y avisa al chat del equipo en Telegram sin filtrar datos del caso.",
+  "nodes": [
+    {
+      "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "4f8d2c1a-9b3e-4a7d-8c6f-1e5a2b9d0c4e",
+      "name": "Preparar alerta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "// WF0 · Nodo «Preparar alerta», modo «Run Once for Each Item».\nfunction textoLimpio(valor, maximo) {\n  if (typeof valor !== 'string') return '';\n  const limpio = valor.replace(/\\s+/g, ' ').trim();\n  return maximo ? limpio.slice(0, maximo) : limpio;\n}\n\nfunction construirAlerta(item) {\n  const entrada = item && typeof item === 'object' ? item : {};\n  const workflow = entrada.workflow && typeof entrada.workflow === 'object' ? entrada.workflow : {};\n  const execution = entrada.execution && typeof entrada.execution === 'object' ? entrada.execution : null;\n  const trigger = entrada.trigger && typeof entrada.trigger === 'object' ? entrada.trigger : null;\n\n  const nombreWorkflow = textoLimpio(workflow.name, 120) || 'workflow desconocido';\n  const nodo = textoLimpio(execution?.error?.node?.name, 120)\n    || textoLimpio(execution?.lastNodeExecuted, 120)\n    || textoLimpio(trigger?.error?.node?.name, 120)\n    || 'desconocido';\n  const url = textoLimpio(execution?.url, 220);\n\n  const lineaEjecucion = url\n    ? `Ejecución: ${url}`\n    : (execution ? 'Ejecución: sin enlace' : 'Falló el disparador (sin ejecución)');\n\n  const texto = [\n    `⚠️ Pórtika · Falló ${nombreWorkflow}`,\n    `Nodo: ${nodo}`,\n    lineaEjecucion,\n  ].join('\\n').slice(0, 500);\n\n  return { texto };\n}\n\nreturn { json: construirAlerta($json) };\n"
+      }
+    },
+    {
+      "id": "a3e1b7d4-6c8f-4e2a-9d0b-5f7c3a1e8b2d",
+      "name": "Avisar al equipo",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "1114306866",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "uCJxcnNOFfvYnRgN",
+          "name": "Telegram Portika"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Preparar alerta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar alerta": {
+      "main": [
+        [
+          {
+            "node": "Avisar al equipo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "timezone": "America/Guayaquil",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": []
+}

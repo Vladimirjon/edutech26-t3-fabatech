@@ -205,7 +205,8 @@
     "saveDataSuccessExecution": "none",
     "callerPolicy": "workflowsFromSameOwner",
     "executionTimeout": -1,
-    "redactCallerExecutions": true
+    "redactCallerExecutions": true,
+    "errorWorkflow": "l5Tr4ieUUnAhHUa2"
   },
   "versionId": "417afda0-d88e-45c3-8aec-be4f7d3972da",
   "meta": {

@@ -465,7 +465,8 @@
     "timezone": "America/Guayaquil",
     "saveDataErrorExecution": "all",
     "saveDataSuccessExecution": "none",
-    "callerPolicy": "workflowsFromSameOwner"
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "l5Tr4ieUUnAhHUa2"
   },
   "versionId": "71aff92b-e39a-4b02-8567-a27ce5dd3aaf",
   "meta": {
