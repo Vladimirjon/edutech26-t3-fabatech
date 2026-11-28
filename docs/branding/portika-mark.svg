@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Pórtika</title>
+  <desc id="desc">Isotipo de Pórtika: una puerta abierta con punto de entrada.</desc>
+  <rect width="128" height="128" rx="28" fill="#575B6A"/>
+  <g transform="translate(15 12) scale(0.82)">
+    <path d="M40 14h28c22.5 0 38 14.5 38 37s-15.5 37-38 37H40V66h27c10.5 0 17-6.2 17-15.5S77.5 35 67 35H40V14Z" fill="#292DDD"/>
+    <path d="M45 66h22L45 96V66Z" fill="#E9FA77"/>
+    <path d="M22 14h24v100H22V14Z" fill="#292DDD"/>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pórtika — Identidad visual</title>
+  <style>
+    :root { color-scheme: light; font-family: Aptos, "Segoe UI", Arial, sans-serif; }
+    body { margin: 0; background: #f9f9f7; color: #575b6a; }
+    main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { margin: 0 0 8px; font-size: clamp(32px, 6vw, 64px); letter-spacing: -0.04em; }
+    p { margin: 0 0 32px; color: #575b6a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .card { min-height: 260px; display: grid; place-items: center; border: 1px solid #e3e3df; border-radius: 28px; background: #f9f9f7; }
+    .card.dark { background: #575b6a; }
+    .card img { width: min(82%, 620px); height: auto; }
+    .mark { width: 180px !important; }
+    .meta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .swatch { height: 96px; display: flex; align-items: end; padding: 16px; border-radius: 18px; color: #fff; font-weight: 700; }
+    .navy { background: #575b6a; }
+    .mint { background: #e9fa77; color: #575b6a; }
+    .mist { background: #292ddd; color: #fff; }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      .meta { grid-column: auto; grid-template-columns: 1fr; }
+      .card { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pórtika</h1>
+    <p>Isotipo y logotipo para la app, fondo claro y fondo oscuro.</p>
+    <section class="grid" aria-label="Variantes del logo">
+      <div class="card"><img src="portika-logo.svg" alt="Logo Pórtika sobre fondo claro"></div>
+      <div class="card dark"><img src="portika-logo-dark.svg" alt="Logo Pórtika sobre fondo oscuro"></div>
+      <div class="card"><img class="mark" src="portika-mark.svg" alt="Isotipo Pórtika"></div>
+      <div class="meta" aria-label="Paleta propuesta">
+        <div class="swatch navy">Charcoal · #575B6A</div>
+        <div class="swatch mint">Lime Cream · #E9FA77</div>
+        <div class="swatch mist">Azul Figma · #292DDD</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
