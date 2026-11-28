@@ -18,6 +18,8 @@ Usamos IA para construir. Una persona del equipo revisa cada cambio antes de fus
 | Codex (OpenAI) y Claude Code (Anthropic) | GPT y Claude | 28-nov · Revisión del PR #27 (WF2). Codex hizo la revisión cruzada. Claude Code probó el CTE en Postgres 15.8, aplicó los arreglos, publicó WF2 en n8n por MCP y borró los datos de prueba de producción | Johann |
 | Antigravity (Google) | Gemini | 28-nov · WF4 · Aprobación (#10, rama `feat/10-wf4-aprobacion`). Implementación de consultas SQL CTE, workflow en n8n, publicación/validación por MCP y pruebas locales en Postgres 15.8 y `node:test` | Ismael |
 | Codex (OpenAI), Antigravity (Google) y Claude Code (Anthropic) | GPT, Gemini y Claude | 28-nov · Pitch (#14). Codex redactó el guion, propuso versiones del texto y aplicó los arreglos. Antigravity hizo 2 revisiones cruzadas (guion y diapositivas). Claude Code diseñó las diapositivas en HTML, las exportó a PDF con Playwright y verificó las cifras contra sus fuentes | Johann |
+| Copilot (GitHub) con la habilidad Impeccable | Auto | Diseño del isotipo, implementación responsive y pruebas sintéticas de las vistas de tótem e inspector (#6). | Jorge (revisión del PR pendiente) |
+| Codex (OpenAI) | GPT | Implementación de la puerta (#6), pulido visual a partir de Figma, cámara con respaldo jsQR y pruebas sintéticas del contrato C2 en navegador. | Jorge (revisión del PR pendiente) |
 
 ## IA dentro del producto
 

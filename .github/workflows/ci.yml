@@ -56,5 +56,12 @@ jobs:
             exit 1
           fi
           node --test tests/workflows-n8n.test.mjs "tests/**/*.test.{cjs,mjs,js}"
+      - name: Construir y probar la app web
+        shell: bash
+        run: |
+          cd src/web
+          npm ci
+          npm run build
+          npm test
       - name: Verificar migraciones y seed en PostgreSQL
         run: python3 scripts/probar_esquema.py
