@@ -228,6 +228,9 @@ Hecho:
 - Guion corto para el equipo fuera del repo (`../pitch-borrador/GUION-DEMO.txt`): el cierre (WF2) se dispara antes del pitch y un solo celular hace de familia (REP-002) y de inspector.
 
 Pendiente:
-- PR #35 (#5, CD) abierto a propósito. Revisión de Codex (GPT-6.2 Sol): al fusionarlo, el CD hace PUT y publish de WF3 con el export del repo, que puede no ser igual a la versión publicada (el export no se volvió a bajar), y eso arriesga el bot. El humo solo prueba WF1. Se fusiona después del pitch, tras bajar los exports de la instancia.
+- PR #35 (#5, CD) fusionado a las 13:50 tras resolver el conflicto de `AI_USAGE.md` (68/68 pruebas). El CD de `main` pasó D1 (migraciones), D2 (WF0, WF1 y WF3 republicados; WF2 y WF4 sin cambios) y D3 (humo de WF1 y Supabase). WF3 pasó de `6affd2ff` a `ca478ebc`: el único cambio es que se borró una nota del nodo «Enviar a WF4», que sigue activo. La revisión de Codex había avisado de ese riesgo.
 - Tablero: no muestra `sin_contacto` (C1/C3) y en `tablero.js:84` el mapa usa la clave `configuration` en vez de `configuracion` (mensaje de estado sin variables `VITE_*`). Ninguno afecta al demo.
 - #16: ensayo completo en producción pendiente; se hace con el cierre previo al pitch.
+
+- Cierre del demo (WF2) disparado a las 13:20 con fecha 2026-01-12: 236 faltas, 2 avisos y 234 sin contacto. El aviso de EST-002 está en el chat de REP-002 (el mismo del inspector). No repetirlo.
+- Video de respaldo: descartado por falta de tiempo; el campo es opcional en el formulario.
