@@ -21,6 +21,7 @@ Usamos IA para construir. Una persona del equipo revisa cada cambio antes de fus
 | Copilot (GitHub) con la habilidad Impeccable | Auto | Diseño del isotipo, implementación responsive y pruebas sintéticas de las vistas de tótem e inspector (#6). | Jorge (revisión del PR pendiente) |
 | Codex (OpenAI) | GPT | Implementación de la puerta (#6), pulido visual a partir de Figma, cámara con respaldo jsQR y pruebas sintéticas del contrato C2 en navegador. | Jorge (revisión del PR pendiente) |
 | Codex (OpenAI) | GPT | Ajuste de la duración del resultado de ingreso (#6) y verificación con un webhook simulado. | Jorge (revisión pendiente) |
+| Codex (OpenAI) | GPT | Automatización del despliegue de Supabase y n8n y pruebas sintéticas del humo de producción (#5). | Jorge (revisión pendiente) |
 
 ## IA dentro del producto
 
