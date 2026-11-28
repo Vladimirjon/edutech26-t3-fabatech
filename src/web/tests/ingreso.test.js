@@ -59,6 +59,17 @@ test("404 devuelve carné desconocido", async () => {
   assert.equal((await enviar({ token: "token-sintetico", origen: "totem" })).estado, "carne_desconocido");
 });
 
+test("404 sin el estado de C2 se trata como error del servicio", async () => {
+  for (const body of [JSON.stringify({ message: "Webhook no registrado" }), "Not Found", null]) {
+    const enviar = configurarIngreso({
+      baseUrl: "https://example.test",
+      clave: "clave-sintetica",
+      fetchImpl: async () => new Response(body, { status: 404 })
+    });
+    await assert.rejects(enviar({ token: "token-sintetico", origen: "totem" }), /estado 404/);
+  }
+});
+
 test("formatea horas en America/Guayaquil aunque el proceso use UTC", () => {
   const previousTimezone = process.env.TZ;
   process.env.TZ = "UTC";

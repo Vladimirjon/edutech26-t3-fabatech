@@ -37,7 +37,6 @@ export function configurarIngreso({ baseUrl, clave, fetchImpl = fetch }) {
       });
 
       if (response.status === 401) return { estado: "no_autorizado" };
-      if (response.status === 404) return { estado: "carne_desconocido" };
 
       const body = await response.json().catch((error) => {
         if (controlador.signal.aborted) throw error;

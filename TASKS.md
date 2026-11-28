@@ -22,14 +22,16 @@ Las tareas viven en los issues de GitHub (ver `docs/plan.md`). Estado de las de 
 | Issue | Tarea | Estado |
 | --- | --- | --- |
 | #3 | Esquema Supabase, migraciones y seed sintético | hecho (PR #21) |
-| #9 | WF3 · reglas, prompts y flujo en n8n | en curso: WF3 publicado; se cierra al integrar WF4 (#10) |
-| #13 | Ahorro, AI_USAGE y PRIOR_WORK | hecho al fusionar el PR #28 |
-| #14 | Pitch: guion, `docs/pitch.pdf`, video y ensayos | en curso: PDF y guion listos; faltan ensayos y video |
+| #9 | WF3 · reglas, prompts y flujo en n8n | hecho (PR #26 y PR #29) |
+| #13 | Ahorro, AI_USAGE y PRIOR_WORK | hecho (PR #28) |
+| #14 | Pitch: guion, `docs/pitch.pdf`, video y ensayos | en curso (PR #30): PDF y guion fusionados; faltan 2 ensayos y video |
+
+Otros frentes (equipo): #10 hecho (PR #29), #12 hecho (PR #32), #6 en curso (PR #31 fusionado y Vercel en `src/web`; correcciones en `fix/06-revision-puerta` y pruebas en tablet pendientes), #5 / #11 / #16 / #19 abiertos.
 
 ## Entrega · sáb 14:00
 
 | # | Tarea | Dueño | Estado |
 | --- | --- | --- | --- |
-| 90 | `docs/pitch.pdf` y video de respaldo de 60 s | Johann | en curso (#14): PDF y guion hechos; faltan 2 ensayos y el video |
-| 91 | `AI_USAGE.md` y `PRIOR_WORK.md` finales | Johann | en curso (#13) |
+| 90 | `docs/pitch.pdf` y video de respaldo de 60 s | Johann | en curso (#14): PDF y guion fusionados (PR #30); faltan 2 ensayos y el video |
+| 91 | `AI_USAGE.md` y `PRIOR_WORK.md` finales | Johann | hecho (PR #28); revisión final antes del tag |
 | 92 | Tag `entrega` (13:30–13:40) y formulario con las 3 declaraciones | Johann | pendiente |
