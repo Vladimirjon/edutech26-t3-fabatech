@@ -137,7 +137,7 @@ const resultMeta = document.querySelector("#result-meta");
 const resultAction = document.querySelector("#result-action");
 const controles = [...modeButtons, cameraButton, manualButton, settingsButton, manualForm.querySelector("button")];
 const CLAVE_EN_NAVEGADOR = "portika.clave_dispositivo";
-const DURACION_RESULTADO = 3000;
+const DURACION_RESULTADO = 5000;
 const N8N_BASE_URL = import.meta.env.VITE_N8N_BASE_URL;
 
 let modo = "totem";

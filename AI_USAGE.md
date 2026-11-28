@@ -20,6 +20,7 @@ Usamos IA para construir. Una persona del equipo revisa cada cambio antes de fus
 | Codex (OpenAI), Antigravity (Google) y Claude Code (Anthropic) | GPT, Gemini y Claude | 28-nov · Pitch (#14). Codex redactó el guion, propuso versiones del texto y aplicó los arreglos. Antigravity hizo 2 revisiones cruzadas (guion y diapositivas). Claude Code diseñó las diapositivas en HTML, las exportó a PDF con Playwright y verificó las cifras contra sus fuentes | Johann |
 | Copilot (GitHub) con la habilidad Impeccable | Auto | Diseño del isotipo, implementación responsive y pruebas sintéticas de las vistas de tótem e inspector (#6). | Jorge (revisión del PR pendiente) |
 | Codex (OpenAI) | GPT | Implementación de la puerta (#6), pulido visual a partir de Figma, cámara con respaldo jsQR y pruebas sintéticas del contrato C2 en navegador. | Jorge (revisión del PR pendiente) |
+| Codex (OpenAI) | GPT | Ajuste de la duración del resultado de ingreso (#6) y verificación con un webhook simulado. | Jorge (revisión pendiente) |
 
 ## IA dentro del producto
 
