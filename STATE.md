@@ -187,5 +187,5 @@ Probado en vivo (28-nov 12:02-12:03, teléfono de Johann como familia REP-999 e 
 - Datos de prueba borrados (2 faltas, 2 justificativos, 4 eventos) y REP-999 desvinculado. La auditoría conserva las 2 filas.
 
 Pendiente:
-- Vencimiento de 24 h sin probar en vivo (decisión del equipo por tiempo). Protegido por «Decisión recibida?», que solo aplica la decisión si `data.approved` es booleano.
+- Limitación conocida: el vencimiento de 24 h sin respuesta del inspector no se probó en vivo por falta de tiempo. Debería funcionar: todo lo demás del flujo funcionó en vivo, y «Decisión recibida?» solo aplica la decisión si `data.approved` es booleano, así que sin respuesta no escribe nada y el justificativo queda como estaba.
 - El export de WF3 no se volvió a bajar de la instancia: el nodo «Enviar a WF4» se publicó con los mismos parámetros del repo.
