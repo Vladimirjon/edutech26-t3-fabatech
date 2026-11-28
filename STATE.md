@@ -1,6 +1,6 @@
 # STATE.md · Dónde está el trabajo
 
-_Última actualización: sáb 28-nov-2026 10:00 (UTC-5)._
+_Última actualización: sáb 28-nov-2026 11:45 (UTC-5)._
 
 ## Hecho
 
@@ -134,3 +134,20 @@ Pendiente:
 - Borrar en n8n las ejecuciones antiguas de WF2: guardan la clave del dispositivo en texto plano. Valorar rotarla.
 - `mensajes_enviados` cuenta los envíos previstos, no los entregados; un aviso fallido no se reintenta al repetir el cierre. Una fecha inválida en el webhook responde 200 con ceros.
 - Para probar WF2 no usar la base de producción: las pruebas dejan faltas que WF3 ve como abiertas.
+
+## Al 28-nov 11:45 · Pitch (#14, rama `docs/14-pitch`)
+
+Hecho:
+- `docs/pitch.pdf`: 6 diapositivas + anexo de fuentes (no se proyecta), con la paleta del equipo (`#F9F9F7`, `#575B6A`, `#737D83`, `#8495F6`, `#E9FA77`), el estilo del Figma de Jorge (Barlow Condensed y DM Sans, embebidas en el PDF) y logos de Simple Icons. Orden según la rúbrica: problema (C1), antes y después con el ahorro (C5), en vivo con QR a `portika.vercel.app` y el carné de EST-001 con su código para el tótem (C2), IA con sus límites (C4) y cierre que queda en pantalla para las preguntas.
+- `docs/guion.md`: pitch de 2:45 con demo de 1:15 (0:00–0:40 acto 1, 0:40–1:55 demo, 1:55–2:20 IA, 2:20–2:45 cierre), quién opera cada dispositivo, «Antes de empezar», plan B por paso, plan del video de 60 s y tabla para 2 ensayos. 238 palabras habladas.
+- Verificado: cifras contra su fuente (44,44 % en la pág. 11 del PDF del Ministerio; 706 en `seed.sql`; minutos y 70,6 h en `docs/ahorro.md`); token del carné de EST-001 en `seed.sql`; el PDF abre con 7 páginas 16:9 y todas sus fuentes embebidas.
+
+Pendiente:
+- Ensayar dos veces con cronómetro (máx. 2:45) y llenar la tabla de ensayos; el segundo, con caída de conexión simulada.
+- Grabar el video de respaldo de 60 s cuando WF4 (#10) y el tablero (#11) estén integrados.
+- Escanear con un teléfono los dos QR del PDF (web y carné): se generaron con las cadenas exactas, pero no se probaron con un lector. El de la web abre solo cuando Jorge despliegue el front en Vercel.
+- Antes del demo: Brandon vincula su teléfono como inspector (hoy `inspector_chat_id` es el chat de Johann) y se activa «Enviar a WF4» en WF3.
+
+Aprendido:
+- El deck se arma en HTML y se exporta a PDF con Playwright: así las fuentes quedan embebidas. Un `.pptx` con fuentes no instaladas se ve con letras encimadas en otro equipo.
+- La fuente del deck y las imágenes de apoyo quedan fuera del repo; solo se sube el PDF.
