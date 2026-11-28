@@ -138,6 +138,7 @@ const resultAction = document.querySelector("#result-action");
 const controles = [...modeButtons, cameraButton, manualButton, settingsButton, manualForm.querySelector("button")];
 const CLAVE_EN_NAVEGADOR = "portika.clave_dispositivo";
 const DURACION_RESULTADO = 3000;
+const N8N_BASE_URL = import.meta.env.VITE_N8N_BASE_URL;
 
 let modo = "totem";
 let entradaManual = false;
@@ -157,7 +158,7 @@ const camara = crearCamara({
     actualizarInstrucciones();
   },
   onError: () => {
-    if (!enviando && leerClave() && !claveRechazada) {
+    if (!enviando && N8N_BASE_URL && leerClave() && !claveRechazada) {
       mostrarResultado(
         "error",
         "No se pudo abrir la cámara",
@@ -202,6 +203,15 @@ function mostrarResultado(tipo, titulo, detalle, { badge = "", meta = null, acci
 }
 
 function mostrarConfiguracion() {
+  if (!N8N_BASE_URL) {
+    mostrarResultado(
+      "configuration",
+      "Error de configuración del servicio",
+      "Falta configurar VITE_N8N_BASE_URL en el despliegue.",
+      { badge: "Configuración requerida" }
+    );
+    return;
+  }
   mostrarResultado(
     "configuration",
     "Error de configuración del dispositivo",
@@ -211,7 +221,7 @@ function mostrarConfiguracion() {
 }
 
 function mostrarEspera() {
-  if (!leerClave() || claveRechazada) {
+  if (!N8N_BASE_URL || !leerClave() || claveRechazada) {
     mostrarConfiguracion();
     return;
   }
@@ -351,7 +361,7 @@ async function iniciarRegistro(token, manual = false) {
 async function registrarIngreso(registro) {
   if (enviando || settingsDialog.open || registro.origen !== modo) return;
   const clave = leerClave();
-  if (!clave || claveRechazada) {
+  if (!N8N_BASE_URL || !clave || claveRechazada) {
     mostrarConfiguracion();
     return;
   }
@@ -361,7 +371,7 @@ async function registrarIngreso(registro) {
   mostrarResultado("loading", "Registrando ingreso", "Consultando el registro de asistencia.");
 
   try {
-    const enviarIngreso = configurarIngreso({ baseUrl: import.meta.env.VITE_N8N_BASE_URL, clave });
+    const enviarIngreso = configurarIngreso({ baseUrl: N8N_BASE_URL, clave });
     actualizarResultadoIngreso(await enviarIngreso(registro));
   } catch (error) {
     reintento = registro;
@@ -456,6 +466,10 @@ document.addEventListener("keydown", (event) => {
 });
 
 window.addEventListener("pagehide", camara.cerrar);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) camara.cerrar();
+  else if (modo === "app" && !entradaManual) void camara.abrir();
+});
 window.addEventListener("pageshow", (event) => {
   if (event.persisted && modo === "app" && !entradaManual) void camara.abrir();
 });
@@ -464,9 +478,9 @@ deviceKeyInput.addEventListener("input", () => deviceKeyInput.setCustomValidity(
 
 settingsForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const clave = deviceKeyInput.value.trim();
-  if (!clave) {
-    deviceKeyInput.setCustomValidity("Ingresa la clave del dispositivo.");
+  const clave = deviceKeyInput.value;
+  if (!/^[!-~]+$/.test(clave)) {
+    deviceKeyInput.setCustomValidity("Usa solo caracteres ASCII visibles, sin espacios ni tildes.");
     deviceKeyInput.reportValidity();
     return;
   }

@@ -1,6 +1,6 @@
 # STATE.md · Dónde está el trabajo
 
-_Última actualización: sáb 28-nov-2026 12:25 (UTC-5)._
+_Última actualización: sáb 28-nov-2026 12:30 (UTC-5)._
 
 ## Hecho
 
@@ -201,4 +201,21 @@ Hecho:
 Pendiente:
 - Opcional: mover el aviso a un grupo de Telegram del equipo (añadir el bot y cambiar el `chatId` de WF0).
 - Un fallo dentro de WF0 (Telegram caído) no avisa a nadie: queda solo en sus ejecuciones con error.
+
+## Al 28-nov 12:30 · App de ingreso (#6), Vercel y fusiones (rama `fix/06-revision-puerta`)
+
+Hecho:
+- Fusionados en `main`: PR #29 (WF4 · Aprobación e integración con WF3), PR #30 (guion y `docs/pitch.pdf`, #14), PR #31 (app de ingreso en `src/web/`, modo tótem e inspector, #6) y PR #32 (WF0 · Errores, #12).
+- Vercel (`portika`): Root Directory cambiado de `./` a `src/web` (preset Vite, Production = `main`, variables `VITE_*` en Production y Preview). La preview del PR #31 quedó `Ready` y carga la app.
+
+En curso:
+- En `fix/06-revision-puerta`: correcciones de la revisión cruzada de la app de ingreso (distinguir 404 de n8n vs `carne_desconocido`, validación ASCII de la clave del dispositivo, cerrar cámara en `visibilitychange`, error de configuración si falta `VITE_N8N_BASE_URL`, ejecutar toda la carpeta `tests/` en `npm test` y `viewBox` del favicon).
+
+Pendiente:
+- Probar la app de ingreso en producción (`portika.vercel.app`) en la tablet contra WF1 (lector USB, cámara, 401, CORS y latencia < 2 s) para cerrar #6.
+- Despliegue automatizado D1–D4 y humo en CI (#5), tablero en vivo (#11), ensayo integral (#16), ensayos y video de 60 s (#14), y entrega con tag `entrega` (#15).
+- Las previews de Vercel piden inicio de sesión por Deployment Protection; verificar que producción (`portika.vercel.app`) abra sin login para el jurado.
+
+Aprendido:
+- En Vercel, si la app Vite vive en una subcarpeta (`src/web`), dejar Root Directory en `./` falla con `vite: command not found`; hay que fijar Root Directory en `src/web`. Las previews piden login mientras Deployment Protection esté activo.
 
