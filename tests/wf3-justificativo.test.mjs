@@ -120,7 +120,7 @@ test('WF3 copia los prompts y comparte el parser C5 y el modelo entre las cadena
     }
 });
 
-test('WF3 conecta nodos existentes y deja desactivado el envío a WF4', () => {
+test('WF3 conecta nodos existentes y envía los casos a WF4', () => {
     for (const [origen, salidas] of Object.entries(workflow.connections)) {
         assert.ok(nodo(origen), origen);
         for (const { node } of Object.values(salidas).flat(2)) {
@@ -129,9 +129,17 @@ test('WF3 conecta nodos existentes y deja desactivado el envío a WF4', () => {
     }
     assert.equal(nodosDeTipo('executeWorkflow').length, 1);
     const [wf4] = nodosDeTipo('executeWorkflow');
+    const ids = JSON.parse(leer('../n8n/ids.json'));
+    const wf4Workflow = JSON.parse(leer('../n8n/04-aprobacion.json'));
+    const wf4Trigger = wf4Workflow.nodes.find(({ type }) => type === 'n8n-nodes-base.executeWorkflowTrigger');
     assert.equal(wf4.type, 'n8n-nodes-base.executeWorkflow');
-    assert.equal(wf4.disabled, true);
-    assert.match(wf4.notes, /\bWF4\b/);
+    assert.notEqual(wf4.disabled, true);
+    assert.equal(wf4.parameters.workflowId.mode, 'id');
+    assert.equal(wf4.parameters.workflowId.value, ids['04-aprobacion.json']);
+    assert.equal(wf4.parameters.workflowInputs.mappingMode, 'defineBelow');
+    assert.equal(wf4.parameters.workflowInputs.value.id, '={{ $json.id }}');
+    assert.equal(wf4.parameters.options.waitForSubWorkflow, false);
+    assert.ok(wf4Trigger?.parameters?.workflowInputs?.values?.some(({ name }) => name === 'id'));
     const salidas = (origen) => workflow.connections[origen].main.map((salida) => salida.map(({ node }) => node));
     assert.deepEqual(salidas('Guardar'), [['Redactar respuesta']]);
     assert.deepEqual(salidas('Redactar respuesta'), [['Destino']]);

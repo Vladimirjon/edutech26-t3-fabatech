@@ -101,7 +101,7 @@ Efectos de un `registrado`:
   - Texto, nota de voz o foto de un representante vinculado: va al flujo del justificativo (C5 y C6).
   - Si el chat no está vinculado o el comando de vínculo falla: «Hola 👋 Todavía no encuentro tu registro. Usa el enlace que te envió el colegio para conectarte.»
   - Otros comandos o formatos no admitidos: «Por ahora puedo recibir textos, notas de voz o fotos 🙂 ¿Nos cuentas por ahí?»
-- La aprobación de WF4 usa **Send and Wait for Response**. Según la documentación de n8n, la aprobación dentro del chat comparte el webhook del Telegram Trigger en versiones compatibles. **Hay que comprobarlo en la instancia.** Plan B: aprobación por enlace (opción del mismo nodo).
+- La aprobación de WF4 usa **Send and Wait for Response** con aprobación por enlace (`chatApproval: false`), porque el único webhook del bot es el Telegram Trigger de WF3 y solo escucha `message`, así que los `callback_query` de los botones en el chat no llegarían.
 
 ## C5 · Extracción con Gemini (WF3)
 
@@ -153,10 +153,10 @@ Si todas pasan, `destino = "aprobacion"` y las faltas cubiertas pasan a `pendien
 - Envía al chat del inspector un resumen con el estudiante, el curso, las fechas, el motivo, el resultado de cada regla y la foto si la hay. Los botones son **Aprobar** y **Rechazar**.
 - **Aprobar:**
   - las faltas pasan a `justificada` y el justificativo a `aprobado`;
-  - se escribe en `auditoria` (actor `inspector:<chat_id>`) y se inserta el evento `justificada`;
+  - se escribe en `auditoria` (actor `inspector:<chat_id>`) y se inserta el evento `justificada` (solo si se actualizaron faltas);
   - la familia recibe «Tu justificativo fue aprobado».
-- **Rechazar:** las faltas vuelven a `injustificada`, el justificativo pasa a `rechazado`, se escribe en auditoría y se avisa a la familia.
-- Sin respuesta en 24 h: el justificativo queda `pendiente`.
+- **Rechazar:** las faltas vuelven a `injustificada`, el justificativo pasa a `rechazado`, se escribe en auditoría, se inserta el evento `injustificada` (si se actualizaron faltas) para refrescar el tablero y se avisa a la familia.
+- Sin respuesta en 24 h: el justificativo conserva su estado (`pendiente` o `revision_manual`).
 - Si un caso en `revision_manual` no tiene `estudiante_codigo` o `fechas`, al aprobar o rechazar solo se actualizan `justificativos` y `auditoria`. No se tocan las `faltas` ni se emiten eventos: el inspector corrige la falta a mano.
 - Los casos en `revision_manual` también llegan al inspector, marcados como tales.
 

@@ -1,6 +1,6 @@
 # STATE.md · Dónde está el trabajo
 
-_Última actualización: sáb 28-nov-2026 11:45 (UTC-5)._
+_Última actualización: sáb 28-nov-2026 12:05 (UTC-5)._
 
 ## Hecho
 
@@ -135,6 +135,21 @@ Pendiente:
 - `mensajes_enviados` cuenta los envíos previstos, no los entregados; un aviso fallido no se reintenta al repetir el cierre. Una fecha inválida en el webhook responde 200 con ceros.
 - Para probar WF2 no usar la base de producción: las pruebas dejan faltas que WF3 ve como abiertas.
 
+## Al 28-nov 11:11 · WF4 publicado (#10, rama `feat/10-wf4-aprobacion`)
+
+Hecho:
+- WF4 · Aprobación publicado en el proyecto Portika de n8n (id `16BixOJjcUjkEhXh`, versión `71aff92b`, sin `errorWorkflow` porque WF0 aún no existe). Exportado exactamente en `n8n/04-aprobacion.json` (sin `pinData` ni secretos) y registrado en `n8n/ids.json`.
+- Flujo: `Cuando lo llame WF3` (`executeWorkflowTrigger` v1.3 con `id`) → `Cargar contexto` (`tests/esquema/wf4_contexto.sql`) → `Listo para revisar?` → `Preparar mensaje inspector` (resumen escapado para Markdown v1 incluyendo `\`, filtro seguro de `validacion.reglas`, marca `⚠️ *REVISIÓN MANUAL*` y reglas C6) → `Tiene foto?` (`Enviar foto` con `continueRegularOutput` sin reintento) → `Pedir aprobación` (Send and Wait 24 h, `chatApproval: true`, `Telegram Portika` `uCJxcnNOFfvYnRgN`) → `Decisión recibida?` → `Aplicar decisión` (`tests/esquema/wf4_decision.sql`, CTE atómico idempotente con `FOR UPDATE`) → `Avisar familia?` → `Preparar aviso familia` → `Avisar familia`.
+- Settings verificados en instancia: `executionOrder: "v1"`, `timezone: "America/Guayaquil"`, `saveDataSuccessExecution: "none"`, `saveDataErrorExecution: "all"`, `callerPolicy: "workflowsFromSameOwner"`.
+- Probado en local sin tocar producción:
+  - SQL en Postgres 15.8 con Docker (migraciones + seed): contexto, aprobar `pendiente`, rechazar `pendiente` (dejando intacta una falta ya `justificada`), doble clic (idempotencia), `revision_manual` sin `estudiante_codigo` ni `fechas`, `revision_manual` con `estudiante_codigo` y `fechas`, ID inexistente/inválido (incluyendo 20+ dígitos sin desbordar `bigint`), fechas inválidas (`2026-02-30`, `2026-13-01`, `not-a-date` sin `to_date`) y timeout de 24 h sin escritura.
+  - `node --test` en Docker `node:24` (`tests/workflows-n8n.test.mjs`, `tests/wf4-aprobacion.test.mjs` y resto de suites) + `scripts/probar_esquema.py`.
+- WF3 (`GhRiOqysx7IGKjK4` / `n8n/03-justificativo.json`) no fue editado ni ejecutado.
+
+Pendiente:
+- Asignar `errorWorkflow` a WF0 cuando se implemente #12 (WF0 aún no existe en la instancia).
+- Integrar WF4 en WF3 (#9, dueño Johann): habilitar «Enviar a WF4», seleccionar `16BixOJjcUjkEhXh` y mapear `id = {{ $json.id }}`.
+- Prueba manual en vivo por Telegram (enviar resumen/foto al inspector, pulsar Aprobar y Rechazar, verificar timeout en copia de prueba y confirmar que `chatApproval` en Send and Wait no interfiere con el webhook de WF3 ni dispara WF3; plan B de C4: desactivar `chatApproval` para usar aprobación por enlace).
 ## Al 28-nov 11:45 · Pitch (#14, rama `docs/14-pitch`)
 
 Hecho:
@@ -153,3 +168,24 @@ Pendiente:
 Aprendido:
 - El deck se arma en HTML y se exporta a PDF con Playwright: así las fuentes quedan embebidas. Un `.pptx` con fuentes no instaladas se ve con letras encimadas en otro equipo.
 - La plantilla oficial no se sube: `construir.py` lee de ella los logos del evento en cada build.
+
+## Al 28-nov 12:05 · Revisión del PR #29 e integración WF3 → WF4 (#9, #10)
+
+Hecho:
+- Revisión del PR #29: Antigravity (Gemini 4 Neon high) y Codex (GPT-6.2 Sol). Arreglos de Antigravity (Neon medium) y revisión cruzada de Codex.
+- `main` fusionada en la rama; conflictos de `STATE.md` y `AI_USAGE.md` resueltos conservando ambas secciones.
+- WF4: aprobación por enlace (`chatApproval: false`, plan B de C4). El único webhook del bot es el Telegram Trigger de WF3 con `updates: ["message"]`; los botones dentro del chat dependen de `callback_query`. «Pedir aprobación» sin `continueRegularOutput`: un fallo de Telegram falla la ejecución y queda guardado.
+- CTE de WF4: al rechazar con faltas cambiadas inserta el evento `injustificada` (refresca el tablero); validación de fechas dentro de `case when regex` para no castear texto inválido.
+- WF3: «Enviar a WF4» activo hacia `16BixOJjcUjkEhXh` con `id = {{ $json.id }}`, sin esperar al subflujo, solo en `aprobacion` y `revision_manual`.
+- Publicados en n8n: WF4 versión `95c0aa79` (verificado igual al export: `sameAsDraft`), WF3 versión `6affd2ff`.
+- Probado: `node --test` 55/55; `scripts/probar_esquema.py` en Postgres 15.8; el CTE en Postgres 15.8 con migraciones y seed: rechazo (falta a `injustificada`, 1 evento `injustificada`), rechazo repetido (no aplica, sin evento nuevo), aprobación (falta `justificada`, evento `justificada`) y fechas inválidas mezcladas sin error.
+
+Probado en vivo (28-nov 12:02-12:03, teléfono de Johann como familia REP-999 e inspector):
+- Texto → WF3 → mensaje al inspector con enlaces Aprobar/Rechazar → Aprobar: falta `justificada`, justificativo `aprobado`, eventos `pendiente` y `justificada`, auditoría `inspector:<chat>`, aviso «Tu justificativo fue aprobado».
+- Segundo texto → Rechazar: falta de vuelta a `injustificada`, justificativo `rechazado`, evento `injustificada`, aviso de rechazo a la familia.
+- Respuestas al instante. El Markdown del mensaje del inspector se ve bien (negritas, sin barras sueltas).
+- Datos de prueba borrados (2 faltas, 2 justificativos, 4 eventos) y REP-999 desvinculado. La auditoría conserva las 2 filas.
+
+Pendiente:
+- Limitación conocida: el vencimiento de 24 h sin respuesta del inspector no se probó en vivo por falta de tiempo. Debería funcionar: todo lo demás del flujo funcionó en vivo, y «Decisión recibida?» solo aplica la decisión si `data.approved` es booleano, así que sin respuesta no escribe nada y el justificativo queda como estaba.
+- El export de WF3 no se volvió a bajar de la instancia: el nodo «Enviar a WF4» se publicó con los mismos parámetros del repo.
