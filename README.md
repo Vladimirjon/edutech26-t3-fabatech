@@ -97,9 +97,9 @@ Si hay tiempo, después del flujo principal:
   1. Migraciones de la base con `supabase db push` ([Supabase](https://supabase.com/docs/guides/deployment/managing-environments)). Siempre antes de publicar workflows.
   2. GitHub Actions publica los workflows en n8n por su API: `PUT` como borrador y luego `POST /publish` ([API de workflows](https://docs.n8n.io/connect/n8n-api/build-and-run/workflows)).
   3. Prueba de humo contra el webhook de producción, que comprueba que se escribió la fila.
-  4. Vercel publica la app y el tablero.
+   4. Vercel publica la app y el tablero. En el proyecto `portika`, el dueño configura [Deployment Checks](https://vercel.com/docs/deployment-checks) para exigir el job `CD Pórtika` antes de publicar en el dominio de producción.
 
-**Pendiente de probar en vivo:** que la API key de la instancia del equipo publique un workflow de prueba. Si falla, el plan B es importar el JSON validado desde el editor.
+El botón **Run workflow** de `CI` en `main` comprueba el acceso a n8n y Supabase y ejecuta `db push --dry-run`. La publicación automática ocurre con el `push` a `main` tras pasar el CI. El seed de producción debe estar cargado según #3. El humo comprueba el carné técnico en dos pasadas y verifica que la segunda conserve la misma fila. Si falla una publicación de n8n, se revisa qué workflows alcanzaron a publicarse antes de reintentar.
 
 **Qué verifica el sistema y qué pasa si falla:**
 - La IA solo extrae datos. Reglas deterministas validan identidad, fechas contra faltas reales y formato, y una persona aprueba.
