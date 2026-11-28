@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pórtika · Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+:root{
+  /* Paleta del equipo */
+  --lime:#E9FA77; --slate:#737D83; --charcoal:#575B6A; --wisteria:#8495F6; --snow:#F9F9F7;
+  /* Derivados de la paleta */
+  --ink:#2B2E3A; --wis-deep:#5D6FE8; --wis-2:#A9B5F9; --wis-3:#CDD5FC; --wis-4:#E8EBFE;
+  --lime-soft:#F4FCC4; --peach:#F7B38E; --peach-soft:#FDE6D9; --line:#E6E6E1; --card:#FFFFFF;
+  --skin1:#F0C49C; --skin2:#C98E62; --skin3:#8E5B3A; --hair:#2A1E1A; --ok:#2F7D4A; --ok-soft:#DDF3E3;
+  --chat:#E4E8F3; --me:#E7F8D2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:1920px 1080px;margin:0}
+html,body{background:#2b2b2b}
+body{font-family:"DM Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--snow)}
+.d{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.92}
+.abs{position:absolute}
+.h{position:absolute;left:96px;top:80px;font:700 100px/.94 "Barlow Condensed";letter-spacing:-.01em;width:1728px;color:var(--ink)}
+.card{position:absolute;background:var(--card);border-radius:32px;box-shadow:0 22px 44px -30px rgba(43,46,58,.35);border:1px solid var(--line)}
+.logos{display:inline-flex;align-items:center;gap:56px;background:var(--ink);border-radius:28px;padding:22px 40px}
+.logos img.h1{height:118px}.logos img.i1{height:88px}
+.tag{display:inline-flex;align-items:center;gap:10px;font:700 17px "DM Sans";letter-spacing:.05em;text-transform:uppercase;color:var(--slate)}
+.ico{width:28px;height:28px;display:inline-block;flex:none}
+.arch{position:absolute}
+.arch i{position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-radius:999px 999px 0 0;display:block}
+
+/* teléfono */
+.phone{position:absolute;background:#16181F;border-radius:56px;padding:14px;box-shadow:0 30px 60px -26px rgba(43,46,58,.55),0 0 0 2px #2E313C inset}
+.screen{width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--chat);position:relative;display:flex;flex-direction:column}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#16181F;z-index:3}
+.status{height:50px;display:flex;align-items:flex-end;padding:0 30px 4px;font:600 15px "DM Sans";background:#fff}
+.tg-head{background:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px 14px;border-bottom:1px solid #E3E7EF}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--wis-deep);display:grid;place-items:center;color:#fff;font:700 25px "Barlow Condensed"}
+.tg-head b{display:block;font:700 18px "DM Sans"}.tg-head small{font-size:14px;color:var(--slate)}
+.chat{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;background:#fff;border-radius:18px 18px 18px 6px;padding:11px 13px 22px;font-size:18px;line-height:1.36;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg.me{align-self:flex-end;background:var(--me);border-radius:18px 18px 6px 18px}
+.msg time{position:absolute;right:11px;bottom:4px;font-size:12px;color:var(--slate)}
+.voice{display:flex;align-items:center;gap:10px;padding:9px 13px 22px 9px;min-width:270px}
+.play{width:42px;height:42px;border-radius:50%;background:#4FAE4E;display:grid;place-items:center;flex:none}
+.play:after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.wave{display:flex;align-items:center;gap:3px;height:30px}.wave b{width:3px;border-radius:2px;background:#4FAE4E;display:block}
+.dur{font-size:13px;color:#4C8A47}
+.btn{border-radius:14px;padding:15px 0;text-align:center;font:700 19px "DM Sans"}
+
+/* barras */
+.row{display:grid;grid-template-columns:64px 300px 1fr;align-items:center;column-gap:24px;margin-bottom:34px}
+.row .lbl{font:500 26px/1.2 "DM Sans";color:var(--ink)}
+.bubble-ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}
+.bar{height:56px;border-radius:14px;display:flex;align-items:center;padding:0 20px;font:700 30px "Barlow Condensed"}
+.code{font:500 34px "DM Mono",monospace;display:flex;gap:16px;letter-spacing:.04em}
+.code span{background:var(--wis-4);border-radius:10px;padding:6px 12px}
+.rule{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.rule .n{width:58px;height:40px;border-radius:12px;background:var(--wis-4);color:var(--wis-deep);font:700 22px "Barlow Condensed";display:grid;place-items:center}
+.rule span{font:500 24px "DM Sans"}
+.chk{width:30px;height:30px;border-radius:50%;background:var(--ok-soft);display:grid;place-items:center}
+.tech{display:flex;align-items:center;gap:14px;font:600 24px "DM Sans";color:var(--ink)}
+.tech i{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="slide" id="s1">
+  <div class="arch" id="arch1" style="right:130px;bottom:0;width:720px;height:980px"></div>
+  <div class="abs" id="kid1" style="right:350px;bottom:0;width:330px"></div>
+  <h1 class="d abs" style="left:96px;top:120px;font-size:290px;font-weight:800;color:var(--ink)">Pórtika</h1>
+  <p class="abs" style="left:104px;top:420px;width:800px;font:500 42px/1.25 'DM Sans';color:var(--charcoal)">Registra la asistencia en la puerta y gestiona las faltas con la familia por Telegram.</p>
+  <div class="abs" style="left:96px;top:640px;display:flex;gap:16px" id="stack1"></div>
+  <div class="abs" style="left:96px;bottom:70px"><div class="logos"><img class="h1" src="image3.png" alt="Build with IA: EduTech Hackathon"><img class="i1" src="image2.png" alt="Una iniciativa de Eight Academy y n8n"></div></div>
+</section>
+
+<!-- 2 · PROBLEMA -->
+<section class="slide" id="s2">
+  <h2 class="h">Hoy, cada falta empieza una cadena de trabajo manual.</h2>
+  <div class="card" style="left:96px;top:300px;width:1060px;height:700px;overflow:hidden">
+    <div id="chain" style="display:grid;grid-template-columns:repeat(3,1fr);height:450px"></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);padding:34px 36px 0;column-gap:30px">
+      <div><div class="d" style="font-size:54px">El docente</div><p style="font:500 26px/1.25 'DM Sans';color:var(--charcoal);margin-top:8px">pasa lista en cada clase.</p></div>
+      <div><div class="d" style="font-size:54px">El inspector</div><p style="font:500 26px/1.25 'DM Sans';color:var(--charcoal);margin-top:8px">llama a cada familia.</p></div>
+      <div><div class="d" style="font-size:54px">El justificativo</div><p style="font:500 26px/1.25 'DM Sans';color:var(--charcoal);margin-top:8px">se transcribe a mano.</p></div>
+    </div>
+  </div>
+  <div class="card" style="left:1196px;top:300px;width:628px;height:338px;padding:36px 42px;background:var(--wis-4);border:none">
+    <div class="d" style="font-size:156px;font-weight:800;color:var(--wis-deep)">44,44&#8239;%</div>
+    <p style="font:500 28px/1.25 'DM Sans';margin-top:12px">del tiempo docente fuera de clase se va en registrar asistencia.</p>
+  </div>
+  <div class="card" style="left:1196px;top:662px;width:628px;height:338px;padding:36px 42px;background:var(--lime-soft);border:none">
+    <div class="d" style="font-size:156px;font-weight:800;color:var(--ink)">706</div>
+    <p style="font:500 28px/1.25 'DM Sans';margin-top:12px">faltas sin justificar en un trimestre de nuestro colegio de prueba.</p>
+  </div>
+</section>
+
+<!-- 3 · HOY VS PÓRTIKA -->
+<section class="slide" id="s3">
+  <h2 class="h">Con Pórtika, cada falta toma menos de la mitad del tiempo.</h2>
+  <div class="card" style="left:96px;top:300px;width:1100px;height:700px;padding:56px 56px 40px">
+    <div class="row"><div class="bubble-ico" style="background:var(--wis-4)" id="i-list"></div><div class="lbl">Lista de un curso al día</div><div><div class="bar" style="width:52%;background:#E4E5E6;color:var(--charcoal);margin-bottom:10px">4 min</div><div class="bar" style="width:13%;min-width:120px;background:var(--wisteria);color:var(--ink)">1 min</div></div></div>
+    <div class="row"><div class="bubble-ico" style="background:var(--peach-soft)" id="i-fam"></div><div class="lbl">Avisar a la familia</div><div><div class="bar" style="width:52%;background:#E4E5E6;color:var(--charcoal);margin-bottom:10px">4 min</div><div class="bar" style="width:20%;min-width:130px;background:var(--wisteria);color:var(--ink)">1,5 min</div></div></div>
+    <div class="row"><div class="bubble-ico" style="background:var(--lime-soft)" id="i-doc"></div><div class="lbl">Recibir y registrar el justificativo</div><div><div class="bar" style="width:78%;background:#E4E5E6;color:var(--charcoal);margin-bottom:10px">6 min</div><div class="bar" style="width:33%;background:var(--wisteria);color:var(--ink)">2,5 min</div></div></div>
+    <div style="display:flex;gap:30px;margin-top:4px;padding-left:388px;font:500 21px 'DM Sans';color:var(--charcoal)"><span style="display:flex;align-items:center;gap:10px"><i style="width:22px;height:22px;border-radius:6px;background:#E4E5E6;display:block"></i>Hoy</span><span style="display:flex;align-items:center;gap:10px"><i style="width:22px;height:22px;border-radius:6px;background:var(--wisteria);display:block"></i>Con Pórtika</span></div>
+  </div>
+  <div class="card" style="left:1236px;top:300px;width:588px;height:700px;padding:56px 50px;background:var(--ink);border:none;color:#fff;overflow:hidden">
+    <div class="d" style="font-size:200px;font-weight:800;color:var(--lime)">70,6 h</div>
+    <p style="font:500 32px/1.25 'DM Sans';margin-top:22px;color:#E9EAEE">recuperadas en un trimestre, solo en el seguimiento de las 706 faltas.</p>
+    <div class="abs" id="kid3" style="right:46px;bottom:0;width:200px"></div>
+  </div>
+</section>
+
+<!-- 4 · EN VIVO -->
+<section class="slide" id="s4">
+  <h2 class="h">Pórtika, en vivo.</h2>
+  <div class="card" style="left:96px;top:250px;width:780px;height:750px;padding:52px 56px;overflow:hidden">
+    <span class="tag"><span class="ico" id="t-phone"></span>Desde su celular</span>
+    <img src="qr.svg" style="position:absolute;left:56px;top:130px;width:360px;height:360px" alt="QR a portika.vercel.app">
+    <div class="d abs" style="left:56px;top:540px;font-size:70px;color:var(--wis-deep)">portika.vercel.app</div>
+    <div class="abs" style="left:56px;top:640px;display:flex;align-items:center;gap:12px;font:500 22px 'DM Sans';color:var(--charcoal)"><span class="ico" id="t-vercel"></span>Publicado en Vercel</div>
+    <div class="abs" id="scan" style="left:470px;top:150px;width:260px"></div>
+  </div>
+  <div class="card" style="left:916px;top:250px;width:908px;height:750px;padding:52px 56px;background:var(--wisteria);border:none;overflow:hidden">
+    <span class="tag" style="color:var(--ink)"><span class="ico" id="t-id"></span>Carné para el tótem</span>
+    <div id="bigcard" style="margin-top:34px"></div>
+    <div style="margin-top:34px;display:flex;gap:26px;font:500 23px 'DM Sans';color:var(--ink)">
+      <span style="display:flex;align-items:center;gap:10px"><span class="ico" id="t-cam"></span>Con la cámara</span>
+      <span style="display:flex;align-items:center;gap:10px"><span class="ico" id="t-key"></span>O escribiendo el código</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · IA -->
+<section class="slide" id="s5">
+  <h2 class="h">Gemini entiende el audio. El inspector decide.</h2>
+  <div class="phone" id="ph-fam" style="left:96px;top:270px;width:430px;height:790px"></div>
+  <div class="card" style="left:590px;top:270px;width:740px;height:740px;padding:44px 48px;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:14px"><span class="ico" id="t-gem" style="width:40px;height:40px"></span><b style="font:700 30px 'DM Sans'">Gemini extrae</b></div>
+    <div style="display:grid;grid-template-columns:200px 1fr;row-gap:14px;font:500 27px 'DM Sans';margin-top:22px">
+      <span style="color:var(--slate)">Estudiante</span><b>Diego Torres</b>
+      <span style="color:var(--slate)">Fecha</span><b>Lunes 12 de enero</b>
+      <span style="color:var(--slate)">Motivo</span><b>Transporte</b>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:34px;margin-bottom:10px"><span class="ico" id="t-shield" style="width:36px;height:36px"></span><b style="font:700 30px 'DM Sans'">Las reglas validan</b></div>
+    <div id="rules"></div>
+    <div style="margin-top:auto;background:var(--peach-soft);border-radius:18px;padding:18px 22px;font:500 23px/1.3 'DM Sans';display:flex;gap:14px;align-items:center"><span class="ico" id="t-alert"></span>Si Gemini falla o duda, el caso pasa a revisión manual.</div>
+  </div>
+  <div class="phone" id="ph-insp" style="left:1394px;top:270px;width:430px;height:790px"></div>
+</section>
+
+<!-- 6 · CIERRE (queda en pantalla durante las preguntas) -->
+<section class="slide" id="s6">
+  <h2 class="h">Lo usa el inspector. La familia solo responde un mensaje.</h2>
+  <div class="card" style="left:96px;top:300px;width:1080px;height:420px;padding:44px 50px">
+    <span class="tag">Hecho con</span>
+    <div id="stack6" style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px;margin-top:22px"></div>
+    <div style="height:1px;background:var(--line);margin:34px 0 26px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+      <div><span class="tag">Siguiente paso</span><p style="font:500 27px/1.25 'DM Sans';margin-top:10px">Piloto en un colegio para medir el proceso real.</p></div>
+      <div><span class="tag">Lo que no hacemos</span><p style="font:500 27px/1.25 'DM Sans';margin-top:10px">Sin biometría. Siempre aprueba una persona.</p></div>
+    </div>
+  </div>
+  <div class="card" style="left:1216px;top:300px;width:608px;height:420px;padding:38px 44px;display:grid;grid-template-columns:220px 1fr;grid-template-rows:auto auto;gap:26px 30px;align-items:center">
+    <img src="qr.svg" style="width:220px;height:220px" alt="QR a portika.vercel.app">
+    <div class="d" style="font-size:54px;color:var(--wis-deep);line-height:1">portika<br>.vercel.app</div>
+    <div style="grid-column:1 / -1;border-top:1px solid var(--line);padding-top:20px"><div style="font:500 19px 'DM Sans';color:var(--charcoal);margin-bottom:10px">Código del carné de Diego</div><div class="code" style="font-size:27px;gap:12px"><span>dNnn</span><span>Ww4n</span><span>JeiK</span><span>7nJQ</span></div></div>
+  </div>
+  <div class="d abs" style="left:96px;top:790px;font-size:150px;font-weight:800;color:var(--ink)">Pórtika</div>
+  <div class="abs" style="left:620px;top:772px"><div class="logos"><img class="h1" src="image3.png" alt="Build with IA: EduTech Hackathon"><img class="i1" src="image2.png" alt="Una iniciativa de Eight Academy y n8n"></div></div>
+</section>
+
+<!-- 7 · ANEXO (no se proyecta) -->
+<section class="slide" id="s7">
+  <h2 class="h" style="font-size:84px">Fuentes y datos</h2>
+  <div id="refs" class="abs" style="left:96px;top:230px;width:1728px;display:grid;grid-template-columns:1fr 1fr;gap:26px"></div>
+</section>
+
+<script>
+const ICONS=%%ICONS%%;
+const C={ink:"#2B2E3A",charcoal:"#575B6A",slate:"#737D83",wis:"#8495F6",wisDeep:"#5D6FE8",wis2:"#A9B5F9",wis3:"#CDD5FC",wis4:"#E8EBFE",lime:"#E9FA77",peach:"#F7B38E",snow:"#F9F9F7",white:"#FFFFFF"};
+const BRAND={n8n:"#EA4B71",googlegemini:"#8E75B2",telegram:"#26A5E4",supabase:"#3FCF8E",vercel:"#000000",postgresql:"#4169E1",github:"#181717"};
+const brand=(k,size=28,color)=>`<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="display:block"><g fill="${color||BRAND[k]}">${ICONS[k]}</g></svg>`;
+/* Iconos de línea propios (trazo 2, redondeado) */
+const L={
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+ id:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14 10h4M14 13.5h3"/>',
+ cam:'<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
+ key:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/>',
+ list:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 10.5l1.5 1.5 2.5-3M14 11h2.5M8.5 16l1.5 1.5 2.5-3M14 16.5h2.5"/>',
+ fam:'<circle cx="8" cy="7.5" r="2.6"/><circle cx="16.5" cy="9" r="2.1"/><path d="M3.5 19c.5-3.2 2.3-5 4.5-5s4 1.8 4.5 5M13 19c.4-2.4 1.8-3.8 3.5-3.8s3.1 1.4 3.5 3.8"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 19h3"/>',
+ shield:'<path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+ alert:'<path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.2h.01"/>'};
+const line=(k,size=28,color=C.ink)=>`<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${L[k]}</svg>`;
+const put=(id,html)=>{const e=document.getElementById(id); if(e) e.innerHTML=html;};
+
+function arch(id,rings){const el=document.getElementById(id),w=el.clientWidth,h=el.clientHeight,step=w/(rings.length*2+1.2);
+  el.innerHTML=rings.map((c,i)=>`<i style="width:${w-2*step*i}px;height:${h-step*i}px;background:${c}"></i>`).join("");}
+arch("arch1",[C.wisDeep,C.wis,C.wis2,C.wis3,C.wis4]);
+
+function face(cx,cy,skin,hair,st){
+  const H={short:`<path d="M${cx-46} ${cy-4} q0 -54 46 -54 q46 0 46 54 q-10 -26 -46 -28 q-34 2 -46 28z" fill="${hair}"/>`,
+    pony:`<path d="M${cx-46} ${cy} q0 -56 46 -56 q46 0 46 56 q-12 -30 -46 -30 q-34 0 -46 30z" fill="${hair}"/><circle cx="${cx+46}" cy="${cy-30}" r="16" fill="${hair}"/><path d="M${cx+54} ${cy-22} q20 30 6 62" stroke="${hair}" stroke-width="18" fill="none" stroke-linecap="round"/>`,
+    bun:`<circle cx="${cx}" cy="${cy-58}" r="20" fill="${hair}"/><path d="M${cx-46} ${cy} q0 -56 46 -56 q46 0 46 56 q-12 -30 -46 -30 q-34 0 -46 30z" fill="${hair}"/>`,
+    curly:`<g fill="${hair}"><circle cx="${cx-34}" cy="${cy-30}" r="20"/><circle cx="${cx-10}" cy="${cy-46}" r="22"/><circle cx="${cx+18}" cy="${cy-46}" r="22"/><circle cx="${cx+38}" cy="${cy-26}" r="20"/></g>`};
+  return `<circle cx="${cx}" cy="${cy}" r="46" fill="${skin}"/>${H[st]||H.short}
+  <ellipse cx="${cx-16}" cy="${cy+4}" rx="5.5" ry="7" fill="${C.ink}"/><ellipse cx="${cx+16}" cy="${cy+4}" rx="5.5" ry="7" fill="${C.ink}"/>
+  <circle cx="${cx-14}" cy="${cy+1}" r="2" fill="#fff"/><circle cx="${cx+18}" cy="${cy+1}" r="2" fill="#fff"/>
+  <circle cx="${cx-28}" cy="${cy+20}" r="7" fill="#F28B82" opacity=".45"/><circle cx="${cx+28}" cy="${cy+20}" r="7" fill="#F28B82" opacity=".45"/>
+  <path d="M${cx-10} ${cy+22} q10 9 20 0" stroke="${C.ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;}
+function student({skin="var(--skin1)",hair="var(--hair)",style="short",shirt="#FFFFFF",pants=C.charcoal,bag=C.lime,card=true}={}){
+  return `<svg viewBox="0 0 240 420" width="100%" style="display:block;overflow:visible">
+  <rect x="62" y="196" width="116" height="120" rx="40" fill="${bag}"/>
+  <rect x="86" y="300" width="30" height="120" rx="14" fill="${pants}"/><rect x="124" y="300" width="30" height="120" rx="14" fill="${pants}"/>
+  <path d="M86 196 q-26 40 -14 96" stroke="${shirt}" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="74" cy="296" r="13" fill="${skin}"/>
+  <rect x="78" y="168" width="84" height="150" rx="38" fill="${shirt}" stroke="#E2E2DC" stroke-width="2"/>
+  <path d="M92 176 L96 300" stroke="${bag}" stroke-width="10" stroke-linecap="round"/><path d="M148 176 L144 300" stroke="${bag}" stroke-width="10" stroke-linecap="round"/>
+  <rect x="108" y="140" width="24" height="30" rx="8" fill="${skin}"/>${face(120,108,skin,hair,style)}
+  <path d="M152 196 q46 6 66 -26" stroke="${shirt}" stroke-width="26" fill="none" stroke-linecap="round"/><circle cx="220" cy="166" r="15" fill="${skin}"/>
+  ${card?`<g transform="translate(196 104) rotate(-14)"><rect width="74" height="48" rx="8" fill="#fff" stroke="${C.wis2}" stroke-width="2"/><rect x="8" y="10" width="22" height="22" rx="4" fill="${C.wisDeep}"/><rect x="36" y="12" width="30" height="6" rx="3" fill="${C.wis2}"/><rect x="36" y="24" width="22" height="6" rx="3" fill="${C.wis2}"/></g>`:""}
+  </svg>`;}
+function adult({skin="var(--skin2)",hair="var(--hair)",style="short",top=C.charcoal,pants=C.ink,prop="",lanyard=false,arms="both"}={}){
+  const Lh=`<path d="M74 196 q-22 50 -10 110" stroke="${top}" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="64" cy="310" r="13" fill="${skin}"/>`;
+  const Rh=`<path d="M166 196 q22 50 10 110" stroke="${top}" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="176" cy="310" r="13" fill="${skin}"/>`;
+  return `<svg viewBox="0 0 240 460" width="100%" style="display:block;overflow:visible">
+  <rect x="84" y="310" width="32" height="150" rx="14" fill="${pants}"/><rect x="124" y="310" width="32" height="150" rx="14" fill="${pants}"/>
+  ${arms!=="right"?Lh:""}${arms!=="left"?Rh:""}
+  <rect x="66" y="170" width="108" height="170" rx="42" fill="${top}"/><rect x="106" y="140" width="28" height="34" rx="8" fill="${skin}"/>
+  ${lanyard?`<path d="M100 176 L120 236 L140 176" stroke="${C.lime}" stroke-width="6" fill="none"/><rect x="104" y="232" width="32" height="40" rx="6" fill="#fff"/><rect x="110" y="240" width="20" height="8" rx="3" fill="${C.wisDeep}"/>`:""}
+  ${face(120,104,skin,hair,style)}${prop}</svg>`;}
+const clipboard=`<path d="M70 182 q-30 30 -10 70" stroke="${C.wisDeep}" stroke-width="24" fill="none" stroke-linecap="round"/><rect x="20" y="200" width="70" height="92" rx="10" fill="#fff" stroke="${C.ink}" stroke-width="3"/><rect x="38" y="194" width="34" height="14" rx="5" fill="${C.ink}"/><path d="M32 230h44M32 248h44M32 266h30" stroke="${C.wis}" stroke-width="5" stroke-linecap="round"/><circle cx="62" cy="252" r="13" fill="var(--skin2)"/>`;
+const phoneProp=`<path d="M168 196 q34 10 22 -60" stroke="${C.charcoal}" stroke-width="24" fill="none" stroke-linecap="round"/><rect x="170" y="70" width="40" height="70" rx="9" fill="${C.ink}"/><rect x="175" y="78" width="30" height="52" rx="5" fill="${C.wis2}"/><circle cx="190" cy="140" r="13" fill="var(--skin3)"/>`;
+
+put("kid1",student({style:"short"}));
+put("kid3",student({style:"curly",skin:"var(--skin3)",card:false}));
+put("stack1",["n8n","googlegemini","telegram","supabase","vercel"].map(k=>`<i style="width:64px;height:64px;border-radius:18px;background:#fff;border:1px solid #E6E6E1;display:grid;place-items:center">${brand(k,34)}</i>`).join(""));
+put("chain",[
+  `<div style="display:flex;align-items:flex-end;justify-content:center;background:var(--wis-4)"><div style="width:210px">${adult({style:"bun",skin:"var(--skin2)",top:C.wisDeep,prop:clipboard,arms:"right"})}</div></div>`,
+  `<div style="display:flex;align-items:flex-end;justify-content:center;background:var(--peach-soft)"><div style="width:210px">${adult({style:"short",skin:"var(--skin3)",top:C.charcoal,prop:phoneProp,lanyard:true,arms:"left"})}</div></div>`,
+  `<div style="display:flex;align-items:center;justify-content:center;background:var(--lime-soft)"><svg width="320" height="320" viewBox="0 0 380 300">
+    <g transform="translate(70 50) rotate(-8)"><rect width="190" height="230" rx="14" fill="#fff" stroke="#DADAD2" stroke-width="2"/></g>
+    <g transform="translate(110 36) rotate(4)"><rect width="190" height="240" rx="14" fill="#fff" stroke="#DADAD2" stroke-width="2"/><rect x="26" y="34" width="110" height="14" rx="7" fill="${C.ink}"/><path d="M26 76h138M26 102h138M26 128h120M26 154h138M26 180h90" stroke="${C.wis2}" stroke-width="7" stroke-linecap="round"/></g>
+    <g transform="translate(250 130) rotate(35)"><rect width="22" height="120" rx="6" fill="${C.charcoal}"/><path d="M0 120 l11 22 l11 -22z" fill="${C.ink}"/></g></svg></div>`].join(""));
+
+put("i-list",line("list",34,C.wisDeep)); put("i-fam",line("fam",34,"#C2683F")); put("i-doc",line("doc",34,"#6E7F1F"));
+put("t-phone",line("phone",26,C.slate)); put("t-id",line("id",26,C.ink)); put("t-cam",line("cam",28,C.ink)); put("t-key",line("key",28,C.ink));
+put("t-vercel",brand("vercel",24)); put("t-gem",brand("googlegemini",40)); put("t-shield",line("shield",36,C.wisDeep)); put("t-alert",line("alert",30,"#C2683F"));
+
+/* mano con celular que escanea el QR */
+put("scan",`<svg viewBox="0 0 260 520" width="100%" style="display:block;overflow:visible">
+  <path d="M150 520 q-14 -120 26 -200" stroke="${C.peach}" stroke-width="70" fill="none" stroke-linecap="round"/>
+  <rect x="60" y="60" width="180" height="330" rx="30" fill="${C.ink}"/><rect x="72" y="74" width="156" height="302" rx="20" fill="${C.wis4}"/>
+  <rect x="100" y="140" width="100" height="100" rx="12" fill="none" stroke="${C.wisDeep}" stroke-width="6" stroke-dasharray="26 24"/>
+  <path d="M90 190h120" stroke="${C.lime}" stroke-width="6" stroke-linecap="round"/>
+  <rect x="96" y="290" width="108" height="20" rx="10" fill="${C.wisDeep}"/><rect x="116" y="322" width="68" height="12" rx="6" fill="${C.wis2}"/>
+  <circle cx="64" cy="250" r="26" fill="var(--skin2)"/><circle cx="64" cy="300" r="24" fill="var(--skin2)"/></svg>`);
+
+/* carné de Diego (QR real del seed) */
+put("bigcard",`<div style="background:#fff;border-radius:28px;width:796px;padding:34px 38px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;box-shadow:0 30px 50px -24px rgba(43,46,58,.45)">
+  <div style="display:flex;flex-direction:column;gap:26px">
+    <div style="display:flex;align-items:center;gap:12px"><div class="avatar">P</div><b style="font:700 26px 'DM Sans'">Pórtika · Carné</b></div>
+    <div style="display:flex;gap:22px;align-items:center">
+      <div style="width:116px;height:116px;border-radius:24px;background:var(--wis-4);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;flex:none"><svg viewBox="66 50 108 120" width="108">${face(120,104,"var(--skin1)","var(--hair)","short")}<rect x="78" y="150" width="84" height="40" rx="20" fill="${C.wisDeep}"/></svg></div>
+      <div><div class="d" style="font-size:62px">Diego<br>Guerrero</div><div style="font:500 22px 'DM Sans';color:var(--charcoal);margin-top:8px">8vo EGB A · EST-001</div></div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:flex-end"><img src="qr-carne.svg" style="width:230px;height:230px" alt="QR del carné de Diego"></div>
+  <div style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px"><span style="font:500 20px 'DM Sans';color:var(--charcoal)">Código</span><div class="code"><span>dNnn</span><span>Ww4n</span><span>JeiK</span><span>7nJQ</span></div></div></div>`);
+
+/* teléfonos */
+const wave=n=>Array.from({length:n},(_,i)=>`<b style="height:${8+Math.round(20*Math.abs(Math.sin(i*1.7)))}px"></b>`).join("");
+const tick=c=>`<svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px"><path d="M4 12.5l5 5L20 6.5" stroke="${c||"#2F7D4A"}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function phone(id,sub,body){put(id,`<div class="screen"><div class="island"></div><div class="status"><span>07:52</span></div>
+  <div class="tg-head"><div class="avatar">P</div><div><b>Pórtika</b><small>${sub}</small></div><span style="margin-left:auto">${brand("telegram",26)}</span></div>
+  <div class="chat">${body}</div></div>`);}
+phone("ph-fam","bot · familia de Diego Torres",`
+  <div class="msg">Hola, en Pórtika no registramos el ingreso de EST-002 hoy 12 de enero. Si faltó por un motivo, respóndenos aquí con un texto, una nota de voz o la foto del justificativo.<time>07:31</time></div>
+  <div class="msg me voice"><div class="play"></div><div class="wave">${wave(24)}</div><span class="dur">0:08</span><time>07:52</time></div>
+  <div class="msg">Gracias por avisarnos 🙏 Registramos que Diego faltó el lunes 12 de enero por un problema de transporte. Inspección lo revisará y te confirmaremos aquí.<time>07:52</time></div>
+  <div class="msg" style="background:var(--ok-soft)">${tick()} Tu justificativo fue aprobado.<time>07:53</time></div>`);
+phone("ph-insp","bot · inspección",`
+  <div class="msg" style="max-width:100%"><b style="font:700 19px 'DM Sans';display:block;margin-bottom:6px">Justificativo para revisar</b>Diego Torres · 8vo EGB A<br>Lunes 12 de enero · transporte
+    <div style="display:flex;gap:14px;margin-top:10px;font:700 16px 'DM Sans';color:#2F7D4A">${["R1","R2","R3","R4"].map(r=>`<span>${tick()} ${r}</span>`).join("")}</div><time>07:52</time></div>
+  <div class="btn" id="approve" style="background:var(--wis-deep);color:#fff;position:relative">Aprobar</div>
+  <div class="btn" style="background:#fff;color:var(--wis-deep)">Rechazar</div>`);
+
+put("rules",[["R1","El estudiante es hijo de quien escribe"],["R2","La falta existe en el registro"],["R3","Llega dentro del plazo"],["R4","La lectura es confiable"]].map(([n,t])=>
+  `<div class="rule"><div class="n">${n}</div><div style="display:flex;justify-content:space-between;align-items:center"><span>${t}</span><span class="chk">${tick()}</span></div></div>`).join(""));
+
+/* toque sobre «Aprobar»: mano a la derecha del botón, sin tapar el texto */
+function placeTap(){const s=document.getElementById("s5").getBoundingClientRect(),b=document.getElementById("approve").getBoundingClientRect();
+  const x=b.right-s.left-46,y=b.top-s.top+b.height/2;
+  const wrap=document.createElement("div");wrap.style.cssText=`position:absolute;left:${x-40}px;top:${y-40}px;width:80px;height:80px;z-index:6`;
+  wrap.innerHTML=`<span style="position:absolute;inset:0;border-radius:50%;background:rgba(233,250,119,.55)"></span><span style="position:absolute;inset:-14px;border-radius:50%;border:3px solid rgba(233,250,119,.9)"></span>
+  <svg viewBox="0 0 24 24" width="92" height="92" style="position:absolute;left:24px;top:30px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))"><path d="M9 4.5a1.6 1.6 0 0 1 3.2 0V11l1-.3a1.6 1.6 0 0 1 2 1l.1.4.7-.2a1.6 1.6 0 0 1 2 1l.1.4.4-.1a1.6 1.6 0 0 1 2 1.4l.2 3.3c.2 3.5-2.2 6.4-5.6 6.4h-2c-1.9 0-3.5-.8-4.6-2.3L4.3 17.6a1.7 1.7 0 0 1 2.4-2.3L9 17z" fill="#FFFFFF" stroke="${C.ink}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+  document.getElementById("s5").append(wrap);}
+
+/* «Hecho con» */
+put("stack6",[["n8n","n8n orquesta"],["googlegemini","Gemini extrae"],["telegram","Telegram conversa"],["supabase","Supabase guarda"],["vercel","Vercel publica"],["github","GitHub despliega"]].map(([k,t])=>
+  `<div class="tech"><i>${brand(k,32)}</i>${t}</div>`).join(""));
+
+/* anexo */
+put("refs",[
+ ["44,44 %","Ministerio de Educación del Ecuador, «Estrategia Tiempo para Ser Docente» (2025), pág. 11. El registro de asistencia es una de las dos tareas que más tiempo demandan, «con el 44,44% cada una», sobre las 11 h 15 min semanales para tareas fuera de clase. Encuesta a 9.957 docentes (pág. 8).","educacion.gob.ec · estrategia-tiempo-para-ser-docente.pdf"],
+ ["706 faltas","Recuento propio sobre el dataset ficticio de la mesa técnica: un colegio de 240 estudiantes, de septiembre a diciembre de 2025.","Licencia CC0"],
+ ["Minutos y 70,6 h","Minutos por paso: hipótesis del equipo, aún sin medir en un colegio. 70,6 h = (10 − 4) min × 706 faltas ÷ 60: simulación sobre el colegio de prueba, en todo el trimestre.","docs/ahorro.md"],
+ ["Demo y diseño","Datos sintéticos del seed (EST-001, EST-002, REP-002). Textos del bot: aviso C3, respuesta de WF3 y confirmación C7. Propuesta visual de Jorge Torres en Figma; Barlow Condensed, DM Sans y DM Mono (OFL); logos de Simple Icons (CC0).","docs/contratos.md"]
+].map(([t,b,s])=>`<div style="background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px 38px"><div class="d" style="font-size:56px;color:var(--wis-deep)">${t}</div><p style="font:500 24px/1.45 'DM Sans';margin-top:14px;color:var(--ink)">${b}</p><div style="font:500 19px 'DM Sans';color:var(--slate);margin-top:16px">${s}</div></div>`).join(""));
+
+document.fonts.ready.then(placeTap);
+</script>
+</body>
+</html>
