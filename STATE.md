@@ -1,6 +1,6 @@
 # STATE.md · Dónde está el trabajo
 
-_Última actualización: sáb 28-nov-2026 11:45 (UTC-5)._
+_Última actualización: sáb 28-nov-2026 12:05 (UTC-5)._
 
 ## Hecho
 
@@ -168,3 +168,20 @@ Pendiente:
 Aprendido:
 - El deck se arma en HTML y se exporta a PDF con Playwright: así las fuentes quedan embebidas. Un `.pptx` con fuentes no instaladas se ve con letras encimadas en otro equipo.
 - La plantilla oficial no se sube: `construir.py` lee de ella los logos del evento en cada build.
+
+## Al 28-nov 12:05 · Revisión del PR #29 e integración WF3 → WF4 (#9, #10)
+
+Hecho:
+- Revisión del PR #29: Antigravity (Gemini 4 Neon high) y Codex (GPT-6.2 Sol). Arreglos de Antigravity (Neon medium) y revisión cruzada de Codex.
+- `main` fusionada en la rama; conflictos de `STATE.md` y `AI_USAGE.md` resueltos conservando ambas secciones.
+- WF4: aprobación por enlace (`chatApproval: false`, plan B de C4). El único webhook del bot es el Telegram Trigger de WF3 con `updates: ["message"]`; los botones dentro del chat dependen de `callback_query`. «Pedir aprobación» sin `continueRegularOutput`: un fallo de Telegram falla la ejecución y queda guardado.
+- CTE de WF4: al rechazar con faltas cambiadas inserta el evento `injustificada` (refresca el tablero); validación de fechas dentro de `case when regex` para no castear texto inválido.
+- WF3: «Enviar a WF4» activo hacia `16BixOJjcUjkEhXh` con `id = {{ $json.id }}`, sin esperar al subflujo, solo en `aprobacion` y `revision_manual`.
+- Publicados en n8n: WF4 versión `95c0aa79` (verificado igual al export: `sameAsDraft`), WF3 versión `6affd2ff`.
+- Probado: `node --test` 55/55; `scripts/probar_esquema.py` en Postgres 15.8; el CTE en Postgres 15.8 con migraciones y seed: rechazo (falta a `injustificada`, 1 evento `injustificada`), rechazo repetido (no aplica, sin evento nuevo), aprobación (falta `justificada`, evento `justificada`) y fechas inválidas mezcladas sin error.
+
+Pendiente:
+- Prueba en vivo con teléfono: justificativo → WF3 → mensaje al inspector con enlace → Aprobar, Rechazar y vencimiento con espera corta. Verificar cómo se ve el Markdown del mensaje del inspector en modo enlace (usa `*` y escapes `\`).
+- El export de WF3 no se volvió a bajar de la instancia: el nodo «Enviar a WF4» se publicó con los mismos parámetros del repo.
+- Cerrar #9 y #10 tras la prueba en vivo (el PR #29 dice `Closes #10`).
+

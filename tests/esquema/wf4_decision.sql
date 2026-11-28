@@ -51,17 +51,20 @@ with entrada as (
             else '[]'::jsonb
         end
     ) as f(fecha_txt)
-    where f.fecha_txt ~ '^\d{4}-\d{2}-\d{2}$'
-      and substring(f.fecha_txt, 6, 2)::int between 1 and 12
-      and substring(f.fecha_txt, 9, 2)::int between 1 and (
-          case
-              when substring(f.fecha_txt, 6, 2)::int in (1, 3, 5, 7, 8, 10, 12) then 31
-              when substring(f.fecha_txt, 6, 2)::int in (4, 6, 9, 11) then 30
-              when substring(f.fecha_txt, 1, 4)::int % 4 = 0
-               and (substring(f.fecha_txt, 1, 4)::int % 100 <> 0 or substring(f.fecha_txt, 1, 4)::int % 400 = 0) then 29
-              else 28
-          end
-      )
+    where case
+        when f.fecha_txt ~ '^\d{4}-\d{2}-\d{2}$' then
+            substring(f.fecha_txt, 6, 2)::int between 1 and 12
+            and substring(f.fecha_txt, 9, 2)::int between 1 and (
+                case
+                    when substring(f.fecha_txt, 6, 2)::int in (1, 3, 5, 7, 8, 10, 12) then 31
+                    when substring(f.fecha_txt, 6, 2)::int in (4, 6, 9, 11) then 30
+                    when substring(f.fecha_txt, 1, 4)::int % 4 = 0
+                     and (substring(f.fecha_txt, 1, 4)::int % 100 <> 0 or substring(f.fecha_txt, 1, 4)::int % 400 = 0) then 29
+                    else 28
+                end
+            )
+        else false
+    end
 ), faltas_actualizadas as materialized (
     update public.faltas f
     set estado = case
@@ -84,11 +87,16 @@ with entrada as (
     returning f.id, f.fecha::text as fecha
 ), evento as (
     insert into public.eventos_tablero (tipo, curso, paralelo)
-    select 'justificada', e.curso, e.paralelo
+    select
+        case
+            when a.decision = 'aprobado' then 'justificada'
+            else 'injustificada'
+        end,
+        e.curso,
+        e.paralelo
     from actualizado a
     join public.estudiantes e on e.codigo = a.estudiante_codigo
-    where a.decision = 'aprobado'
-      and exists (select 1 from fechas_objetivo)
+    where exists (select 1 from fechas_objetivo)
       and exists (select 1 from faltas_actualizadas)
 ), auditoria_insert as (
     insert into public.auditoria (actor, accion, entidad, entidad_id, detalle)

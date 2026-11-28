@@ -51,19 +51,24 @@ test('WF4 usa solo credenciales de referencia permitidas y configura Telegram si
     assert.deepEqual(nodo.credentials, {
       telegramApi: { id: 'uCJxcnNOFfvYnRgN', name: 'Telegram Portika' },
     });
-    assert.equal(nodo.onError, 'continueRegularOutput');
     assert.ok(!nodo.retryOnFail);
+  }
+
+  for (const nombre of ['Enviar foto', 'Avisar familia']) {
+    assert.equal(nodoPorNombre(nombre).onError, 'continueRegularOutput');
   }
 
   assert.equal(nodoPorNombre('Enviar foto').parameters.additionalFields.appendAttribution, false);
   assert.equal(nodoPorNombre('Avisar familia').parameters.additionalFields.appendAttribution, false);
 
   const pedir = nodoPorNombre('Pedir aprobación');
+  assert.equal(pedir.onError, 'stopWorkflow');
   assert.equal(pedir.parameters.resource, 'message');
   assert.equal(pedir.parameters.operation, 'sendAndWait');
   assert.equal(pedir.parameters.responseType, 'approval');
   assert.equal(pedir.parameters.approvalOptions.values.approvalType, 'double');
-  assert.equal(pedir.parameters.chatApproval, true);
+  assert.equal(pedir.parameters.chatApproval, false);
+  assert.equal(Object.hasOwn(pedir.parameters, 'postDecisionBehavior'), false);
   assert.equal(pedir.parameters.options.appendAttribution, false);
   assert.deepEqual(pedir.parameters.options.limitWaitTime.values, {
     limitType: 'afterTimeInterval',
@@ -103,6 +108,13 @@ test('WF4 mantiene SQL parametrizado sincronizado y un único CTE idempotente co
   assert.match(qDec, /update public\.justificativos/i);
   assert.match(qDec, /update public\.faltas/i);
   assert.match(qDec, /insert into public\.eventos_tablero\s*\(tipo,\s*curso,\s*paralelo\)/i);
+  const [bloqueEvento] = qDec.match(/evento as \([\s\S]*?\),\s*auditoria_insert as \(/i) ?? [];
+  assert.ok(bloqueEvento);
+  assert.match(bloqueEvento, /when a\.decision = 'aprobado' then 'justificada'[\s\S]*?else 'injustificada'/i);
+  const [whereEvento] = bloqueEvento.match(/where[\s\S]*$/i) ?? [];
+  assert.ok(whereEvento);
+  assert.match(whereEvento, /exists\s*\(\s*select 1 from faltas_actualizadas\s*\)/i);
+  assert.doesNotMatch(whereEvento, /a\.decision\s*=\s*'aprobado'/i);
   assert.match(qDec, /insert into public\.auditoria\s*\(actor,\s*accion,\s*entidad,\s*entidad_id,\s*detalle\)/i);
   assert.match(qDec, /'inspector:' \|\|/i);
   assert.match(qDec, /from \(values \(1\)\)/i);
