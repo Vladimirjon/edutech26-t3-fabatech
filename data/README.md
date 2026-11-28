@@ -8,6 +8,8 @@
 
 Si añadimos o modificamos datos (por ejemplo, contactos inventados para el demo), lo anotamos aquí y siguen siendo sintéticos.
 
+La ruta local `/tablero/?demo=1` usa en memoria cursos, paralelos y conteos sintéticos para probar ingresos, aprobaciones y reconexión. Se identifica como «Datos simulados» y no escribe en Supabase.
+
 Los nombres de las familias se inventaron a partir de los apellidos ficticios del primer hijo. Los tokens de los carnés se generan para el demo. El estudiante técnico `EST-999` y su representante `REP-999` son registros inventados para la prueba de humo.
 
 Para regenerar `supabase/seed.sql` y `data/carnes_demo.pdf`, descomprime el dataset y ejecuta:
