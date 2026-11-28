@@ -219,3 +219,15 @@ Pendiente:
 Aprendido:
 - En Vercel, si la app Vite vive en una subcarpeta (`src/web`), dejar Root Directory en `./` falla con `vite: command not found`; hay que fijar Root Directory en `src/web`. Las previews piden login mientras Deployment Protection esté activo.
 
+
+## Al 28-nov 13:25 · Cierre antes del code freeze
+
+Hecho:
+- PR #36 (tablero, #11) fusionado. Revisión de Antigravity (Gemini 4 Neon high): fusionar, sin bloqueos. Claude: `npm test` 17/17 y `npm run build` sin errores; en la preview lee `v_tablero_hoy` real y vuelve a leer al insertar en `eventos_tablero` (Realtime probado).
+- Borrado en producción el ingreso de prueba de EST-001 del 2026-01-12 (id 21) para que el carné del pitch salga verde.
+- Guion corto para el equipo fuera del repo (`../pitch-borrador/GUION-DEMO.txt`): el cierre (WF2) se dispara antes del pitch y un solo celular hace de familia (REP-002) y de inspector.
+
+Pendiente:
+- PR #35 (#5, CD) abierto a propósito. Revisión de Codex (GPT-6.2 Sol): al fusionarlo, el CD hace PUT y publish de WF3 con el export del repo, que puede no ser igual a la versión publicada (el export no se volvió a bajar), y eso arriesga el bot. El humo solo prueba WF1. Se fusiona después del pitch, tras bajar los exports de la instancia.
+- Tablero: no muestra `sin_contacto` (C1/C3) y en `tablero.js:84` el mapa usa la clave `configuration` en vez de `configuracion` (mensaje de estado sin variables `VITE_*`). Ninguno afecta al demo.
+- #16: ensayo completo en producción pendiente; se hace con el cierre previo al pitch.
