@@ -75,33 +75,28 @@ test("formatea el escaneo en Guayaquil cuando cambia el día respecto a UTC", ()
   assert.equal(formatearEscaneo(new Date("2026-01-13T05:14:03Z")), "2026-01-13T00:14:03-05:00");
 });
 
-test("limita la espera del webhook y propaga TimeoutError", async () => {
-  const timeoutDescriptor = Object.getOwnPropertyDescriptor(AbortSignal, "timeout");
-  const timeoutSignal = AbortSignal.abort(new DOMException("Elapsed", "TimeoutError"));
-  let timeoutMs;
-  let capturedSignal;
-  Object.defineProperty(AbortSignal, "timeout", {
-    ...timeoutDescriptor,
-    value: (milliseconds) => {
-      timeoutMs = milliseconds;
-      return timeoutSignal;
+test("limita a ocho segundos la espera del webhook sin depender de AbortSignal.timeout", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  t.mock.method(AbortSignal, "timeout", () => {
+    throw new Error("API no disponible");
+  });
+
+  let signal;
+  const enviar = configurarIngreso({
+    baseUrl: "https://example.test",
+    clave: "clave-sintetica",
+    fetchImpl: async (_url, options) => {
+      signal = options.signal;
+      return new Promise((_resolve, reject) => {
+        signal.addEventListener("abort", () => reject(new DOMException("Cancelado", "AbortError")), { once: true });
+      });
     }
   });
 
-  try {
-    const enviar = configurarIngreso({
-      baseUrl: "https://example.test",
-      clave: "clave-sintetica",
-      fetchImpl: async (_url, options) => {
-        capturedSignal = options.signal;
-        throw options.signal.reason;
-      }
-    });
-
-    await assert.rejects(enviar({ token: "token", origen: "totem" }), { name: "TimeoutError" });
-    assert.equal(timeoutMs, 8000);
-    assert.equal(capturedSignal, timeoutSignal);
-  } finally {
-    Object.defineProperty(AbortSignal, "timeout", timeoutDescriptor);
-  }
+  const resultado = assert.rejects(enviar({ token: "token", origen: "totem" }), { name: "TimeoutError" });
+  t.mock.timers.tick(7999);
+  assert.equal(signal.aborted, false);
+  t.mock.timers.tick(1);
+  assert.equal(signal.aborted, true);
+  await resultado;
 });

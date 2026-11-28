@@ -18,41 +18,48 @@ export function configurarIngreso({ baseUrl, clave, fetchImpl = fetch }) {
       throw new Error("Escanea o escribe un carné.");
     }
 
-    const response = await fetchImpl(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Portika-Clave": clave
-      },
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        carne_token: token.trim(),
-        origen,
-        dispositivo,
-        escaneado_en: escaneadoEn
-      })
-    });
-
-    let body;
+    const controlador = new AbortController();
+    const temporizador = setTimeout(() => controlador.abort(), 8000);
     try {
-      body = await response.json();
-    } catch {
-      body = { estado: "respuesta_invalida" };
-    }
+      const response = await fetchImpl(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Portika-Clave": clave
+        },
+        signal: controlador.signal,
+        body: JSON.stringify({
+          carne_token: token.trim(),
+          origen,
+          dispositivo,
+          escaneado_en: escaneadoEn
+        })
+      });
 
-    if (response.status === 401) {
-      return { estado: "no_autorizado" };
+      if (response.status === 401) return { estado: "no_autorizado" };
+      if (response.status === 404) return { estado: "carne_desconocido" };
+
+      const body = await response.json().catch((error) => {
+        if (controlador.signal.aborted) throw error;
+        return null;
+      });
+
+      if (body?.estado === "carne_desconocido") return { estado: "carne_desconocido" };
+      if (!response.ok) {
+        throw new Error(`El servicio respondió con el estado ${response.status}.`);
+      }
+      if (!["registrado", "duplicado"].includes(body?.estado)) {
+        throw new Error("La respuesta del servidor no corresponde a C2.");
+      }
+      return body;
+    } catch (error) {
+      if (controlador.signal.aborted) {
+        throw new DOMException("El servicio no respondió a tiempo.", "TimeoutError");
+      }
+      throw error;
+    } finally {
+      clearTimeout(temporizador);
     }
-    if (response.status === 404 || body.estado === "carne_desconocido") {
-      return { estado: "carne_desconocido" };
-    }
-    if (!response.ok) {
-      throw new Error(`El servicio respondió con el estado ${response.status}.`);
-    }
-    if (!["registrado", "duplicado"].includes(body.estado)) {
-      throw new Error("La respuesta del servidor no corresponde a C2.");
-    }
-    return body;
   };
 }
 
