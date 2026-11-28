@@ -364,7 +364,8 @@
     "callerPolicy": "workflowsFromSameOwner",
     "timezone": "America/Guayaquil",
     "saveDataErrorExecution": "all",
-    "saveDataSuccessExecution": "none"
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "l5Tr4ieUUnAhHUa2"
   },
   "versionId": "7c19e1fd-7fd0-425f-95dc-3d307127450d",
   "meta": {

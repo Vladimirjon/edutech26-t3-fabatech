@@ -1,6 +1,6 @@
 # STATE.md · Dónde está el trabajo
 
-_Última actualización: sáb 28-nov-2026 12:05 (UTC-5)._
+_Última actualización: sáb 28-nov-2026 12:25 (UTC-5)._
 
 ## Hecho
 
@@ -189,3 +189,16 @@ Probado en vivo (28-nov 12:02-12:03, teléfono de Johann como familia REP-999 e 
 Pendiente:
 - Limitación conocida: el vencimiento de 24 h sin respuesta del inspector no se probó en vivo por falta de tiempo. Debería funcionar: todo lo demás del flujo funcionó en vivo, y «Decisión recibida?» solo aplica la decisión si `data.approved` es booleano, así que sin respuesta no escribe nada y el justificativo queda como estaba.
 - El export de WF3 no se volvió a bajar de la instancia: el nodo «Enviar a WF4» se publicó con los mismos parámetros del repo.
+
+## Al 28-nov 12:25 · WF0 · Errores (#12, rama `feat/12-wf0-errores`)
+
+Hecho:
+- WF0 publicado en el proyecto Portika (id `l5Tr4ieUUnAhHUa2`): Error Trigger → «Preparar alerta» (`n8n/codigo/wf0-mensaje.js`) → Telegram al chat del equipo, fijo en WF0 (`1114306866`, el de Johann, mientras no haya un grupo). El aviso lleva el workflow, el nodo que falló y el enlace a la ejecución; nunca el mensaje de error ni datos del caso. Solo va a ese chat: nunca a una familia.
+- `errorWorkflow` = WF0 en WF1–WF4, en la instancia (publicados) y en los exports. `n8n/ids.json` con `00-errores.json`.
+- Implementó Antigravity (Gemini 4 Neon medium); revisión cruzada de Codex (GPT-6.2 Sol); Claude creó y publicó WF0 por MCP.
+- Probado: `node --test` 63/63. Fallo forzado desde un webhook publicado (`tmp · Prueba WF0`, Code con `throw`): llegó a Telegram «⚠️ Pórtika · Falló tmp · Prueba WF0 / Nodo: Code / Ejecución: <enlace>» y el enlace abre la ejecución 48. Workflow de prueba archivado.
+
+Pendiente:
+- Opcional: mover el aviso a un grupo de Telegram del equipo (añadir el bot y cambiar el `chatId` de WF0).
+- Un fallo dentro de WF0 (Telegram caído) no avisa a nadie: queda solo en sus ejecuciones con error.
+

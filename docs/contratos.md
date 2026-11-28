@@ -166,7 +166,7 @@ Después de publicar, el CD hace un POST al webhook C2 con el carné `HUMO-00000
 
 ## C8 · Errores (WF0)
 
-Error Trigger, configurado como workflow de error de WF1 a WF4. Envía al chat del equipo (`equipo_chat_id`, escrito fijo en WF0 y no en `configuracion`, para que la alerta no dependa de Supabase) el nombre del workflow, el nodo que falló y el enlace a la ejecución.
+Error Trigger, configurado como workflow de error de WF1 a WF4. Envía al chat del equipo (`equipo_chat_id`, escrito fijo en WF0 y no en `configuracion`, para que la alerta no dependa de Supabase; mientras no haya un grupo del equipo usa el chat de Johann, `1114306866`) el nombre del workflow, el nodo que falló y el enlace a la ejecución. El aviso no incluye el mensaje de error para no filtrar datos del caso (el detalle se lee en la ejecución abierta desde el enlace).
 
 ## C9 · Configuración y secretos
 
