@@ -1,6 +1,6 @@
 # STATE.md · Dónde está el trabajo
 
-_Última actualización: sáb 28-nov-2026 11:11 (UTC-5)._
+_Última actualización: sáb 28-nov-2026 11:45 (UTC-5)._
 
 ## Hecho
 
@@ -150,3 +150,21 @@ Pendiente:
 - Asignar `errorWorkflow` a WF0 cuando se implemente #12 (WF0 aún no existe en la instancia).
 - Integrar WF4 en WF3 (#9, dueño Johann): habilitar «Enviar a WF4», seleccionar `16BixOJjcUjkEhXh` y mapear `id = {{ $json.id }}`.
 - Prueba manual en vivo por Telegram (enviar resumen/foto al inspector, pulsar Aprobar y Rechazar, verificar timeout en copia de prueba y confirmar que `chatApproval` en Send and Wait no interfiere con el webhook de WF3 ni dispara WF3; plan B de C4: desactivar `chatApproval` para usar aprobación por enlace).
+## Al 28-nov 11:45 · Pitch (#14, rama `docs/14-pitch`)
+
+Hecho:
+- `docs/pitch.pdf`: 6 diapositivas + anexo de fuentes (no se proyecta), con la paleta del equipo (`#F9F9F7`, `#575B6A`, `#737D83`, `#8495F6`, `#E9FA77`), el estilo del Figma de Jorge (Barlow Condensed y DM Sans, embebidas en el PDF) y logos de Simple Icons. Orden según la rúbrica: problema (C1), antes y después con el ahorro (C5), en vivo con QR a `portika.vercel.app` y el carné de EST-001 con su código para el tótem (C2), IA con sus límites (C4) y cierre que queda en pantalla para las preguntas.
+- `docs/guion.md`: pitch de 2:45 con demo de 1:15 (0:00–0:40 acto 1, 0:40–1:55 demo, 1:55–2:20 IA, 2:20–2:45 cierre), quién opera cada dispositivo, «Antes de empezar», plan B por paso, plan del video de 60 s y tabla para 2 ensayos. 238 palabras habladas.
+- Decisión del equipo (28-nov): **Brandon da el pitch** y es el único que habla; **Johann** lo apoya en silencio (diapositivas, Ctrl+Tab al tótem y al tablero, carné y nota de voz). El jurado solo interactúa en la ronda de preguntas, con la diapositiva 6 en pantalla. El guion tiene la sección «Cues de Johann».
+- Fuente del deck en `docs/pitch/` (`pitch.src.html`, QR y `construir.py`); ver su README para regenerar `docs/pitch.pdf`. Probado: el build reproduce el PDF aprobado (mismo texto, fuentes embebidas, logos del evento).
+- Verificado: cifras contra su fuente (44,44 % en la pág. 11 del PDF del Ministerio; 706 en `seed.sql`; minutos y 70,6 h en `docs/ahorro.md`); token del carné de EST-001 en `seed.sql`; el PDF abre con 7 páginas 16:9 y todas sus fuentes embebidas.
+
+Pendiente:
+- Ensayar dos veces con cronómetro (máx. 2:45) y llenar la tabla de ensayos; el segundo, con caída de conexión simulada.
+- Grabar el video de respaldo de 60 s cuando WF4 (#10) y el tablero (#11) estén integrados.
+- Escanear con un teléfono los dos QR del PDF (web y carné): se generaron con las cadenas exactas, pero no se probaron con un lector. El de la web abre solo cuando Jorge despliegue el front en Vercel.
+- Antes del demo: Brandon vincula su teléfono como inspector (hoy `inspector_chat_id` es el chat de Johann) y se activa «Enviar a WF4» en WF3. Probar en el ensayo que la nota de voz reenviada desde «Mensajes guardados» llega a WF3 como voz.
+
+Aprendido:
+- El deck se arma en HTML y se exporta a PDF con Playwright: así las fuentes quedan embebidas. Un `.pptx` con fuentes no instaladas se ve con letras encimadas en otro equipo.
+- La plantilla oficial no se sube: `construir.py` lee de ella los logos del evento en cada build.
