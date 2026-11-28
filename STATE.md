@@ -180,8 +180,12 @@ Hecho:
 - Publicados en n8n: WF4 versión `95c0aa79` (verificado igual al export: `sameAsDraft`), WF3 versión `6affd2ff`.
 - Probado: `node --test` 55/55; `scripts/probar_esquema.py` en Postgres 15.8; el CTE en Postgres 15.8 con migraciones y seed: rechazo (falta a `injustificada`, 1 evento `injustificada`), rechazo repetido (no aplica, sin evento nuevo), aprobación (falta `justificada`, evento `justificada`) y fechas inválidas mezcladas sin error.
 
-Pendiente:
-- Prueba en vivo con teléfono: justificativo → WF3 → mensaje al inspector con enlace → Aprobar, Rechazar y vencimiento con espera corta. Verificar cómo se ve el Markdown del mensaje del inspector en modo enlace (usa `*` y escapes `\`).
-- El export de WF3 no se volvió a bajar de la instancia: el nodo «Enviar a WF4» se publicó con los mismos parámetros del repo.
-- Cerrar #9 y #10 tras la prueba en vivo (el PR #29 dice `Closes #10`).
+Probado en vivo (28-nov 12:02-12:03, teléfono de Johann como familia REP-999 e inspector):
+- Texto → WF3 → mensaje al inspector con enlaces Aprobar/Rechazar → Aprobar: falta `justificada`, justificativo `aprobado`, eventos `pendiente` y `justificada`, auditoría `inspector:<chat>`, aviso «Tu justificativo fue aprobado».
+- Segundo texto → Rechazar: falta de vuelta a `injustificada`, justificativo `rechazado`, evento `injustificada`, aviso de rechazo a la familia.
+- Respuestas al instante. El Markdown del mensaje del inspector se ve bien (negritas, sin barras sueltas).
+- Datos de prueba borrados (2 faltas, 2 justificativos, 4 eventos) y REP-999 desvinculado. La auditoría conserva las 2 filas.
 
+Pendiente:
+- Vencimiento de 24 h sin probar en vivo (decisión del equipo por tiempo). Protegido por «Decisión recibida?», que solo aplica la decisión si `data.approved` es booleano.
+- El export de WF3 no se volvió a bajar de la instancia: el nodo «Enviar a WF4» se publicó con los mismos parámetros del repo.
