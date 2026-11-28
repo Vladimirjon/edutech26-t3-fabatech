@@ -1,0 +1,100 @@
+<!--
+THESIS: El jurado identifica el cambio de asistencia por curso, sin que la pantalla exponga registros personales ni dependa de tarjetas repetidas.
+OWN-WORLD: Identidad Pórtika existente: fondo claro, superficie marfil, texto carbón, azul intenso, lima puntual y tipografía del sistema.
+STORY: La lectura de la vista muestra el estado real de cada curso; Actualizar recupera datos y la simulación local muestra eventos sin tocar Supabase.
+FIRST VIEWPORT: Marca y título arriba a la izquierda; conexión, última lectura y Actualizar a la derecha; debajo, una tabla amplia de seis columnas.
+FORM: Tablero de operación de solo lectura, con estructura y campos fijados por el issue #11; estimación hipotética de ahorro al pie.
+-->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F7F6EF" />
+    <link rel="icon" type="image/svg+xml" href="/portika-mark.svg" />
+    <title>Pórtika · Tablero en vivo</title>
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <div class="header-identity">
+          <a class="brand" href="/" aria-label="Pórtika, volver al registro de ingreso">
+            <img src="/portika-p.svg" alt="" aria-hidden="true" />
+            <span>Pórtika</span>
+          </a>
+          <div class="page-title">
+            <h1>Asistencia por curso</h1>
+            <p id="demo-label" class="demo-label" hidden>Datos simulados · no se guardan en Supabase</p>
+          </div>
+        </div>
+        <div class="header-tools">
+          <div class="connection" id="connection" data-state="connecting" role="status" aria-live="polite">
+            <span class="connection-indicator" aria-hidden="true"></span>
+            <div>
+              <p id="connection-label">Conectando al tablero…</p>
+              <p class="last-read" id="last-read">Última lectura: —</p>
+            </div>
+          </div>
+          <button type="button" class="refresh-button" id="refresh-button">
+            <span aria-hidden="true">↻</span>
+            Actualizar
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <section class="board-section" aria-labelledby="table-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="table-heading">Resumen de asistencia</h2>
+              <p>Conteos por curso y paralelo · vista del día del demo</p>
+            </div>
+            <span class="read-state" id="read-state">Preparando lectura</span>
+          </div>
+
+          <div class="demo-actions" id="demo-actions" hidden aria-label="Controles de simulación">
+            <span>Prueba local</span>
+            <button type="button" id="simulate-entry">Simular ingreso</button>
+            <button type="button" id="simulate-approval">Simular aprobación</button>
+          </div>
+
+          <p class="stale-message" id="stale-message" role="status" hidden></p>
+
+          <p class="table-scroll-hint" aria-hidden="true">Desliza para ver todas las columnas.</p>
+          <div class="table-scroll" tabindex="0" aria-label="Tabla de asistencia; desplázate horizontalmente para ver todas las columnas">
+            <table>
+              <caption>Asistencia por curso y paralelo</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Curso</th>
+                  <th scope="col">Paralelo</th>
+                  <th scope="col">Presentes</th>
+                  <th scope="col">Ausentes</th>
+                  <th scope="col">Pendientes</th>
+                  <th scope="col">Justificadas</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-rows">
+                <tr><td class="table-message" colspan="6">Conectando con la vista de asistencia…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="savings" aria-labelledby="savings-heading">
+          <div>
+            <h2 id="savings-heading">Estimación de ahorro</h2>
+            <p><strong>[Hipótesis]</strong> Una lista: 4 min manuales frente a 1 min con Pórtika. Una falta gestionada: 10 min frente a 4 min.</p>
+            <p class="formula">Horas por semana = (3 × listas procesadas + 6 × faltas gestionadas) / 60</p>
+          </div>
+          <p class="savings-pending">Pendiente de datos semanales</p>
+        </section>
+      </main>
+      <footer class="dashboard-footer">
+        <a href="https://github.com/Vladimirjon/edutech26-t3-fabatech/blob/main/docs/ahorro.md">Fuente de las hipótesis de ahorro: docs/ahorro.md</a>
+        <span>La vista no muestra datos personales.</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/tablero.js"></script>
+  </body>
+</html>

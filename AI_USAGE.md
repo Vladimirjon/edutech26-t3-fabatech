@@ -21,6 +21,8 @@ Usamos IA para construir. Una persona del equipo revisa cada cambio antes de fus
 | Copilot (GitHub) con la habilidad Impeccable | Auto | Diseño del isotipo, implementación responsive y pruebas sintéticas de las vistas de tótem e inspector (#6). | Jorge (revisión del PR pendiente) |
 | Codex (OpenAI) | GPT | Implementación de la puerta (#6), pulido visual a partir de Figma, cámara con respaldo jsQR y pruebas sintéticas del contrato C2 en navegador. | Jorge (revisión del PR pendiente) |
 | Codex (OpenAI) | GPT | Ajuste de la duración del resultado de ingreso (#6) y verificación con un webhook simulado. | Jorge (revisión pendiente) |
+| Copilot (GitHub) con la habilidad Impeccable | Auto | 28-nov · Tablero en vivo (#11): diseño e implementación de la ruta `/tablero/`, integración de Supabase Realtime y pruebas con datos sintéticos. | Jorge (revisión del diff pendiente) |
+| Codex (OpenAI) con UI UX Pro Max | GPT | Revisión del tablero (#11), ajuste en tablet y celular, actualización a main y verificación de Realtime al volver a la página con datos sintéticos. | Jorge (revisión pendiente) |
 
 ## IA dentro del producto
 
